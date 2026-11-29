@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12163a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Vyushti – first light</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12163a;--sf:#1d2354;--sf2:#2a3170;--bd:#363e86;--tx:#f6efe6;--mu:#aeb3d6;--co:#ff8e72;--ho:#ffd08a;--mi:#8be0c3;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--tx);font:17px/1.5 Poppins,"Noto Sans Devanagari",system-ui,sans-serif}
+#app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 0}
+header b{font-size:20px}
+.lg{background:var(--sf2);border:0;color:var(--tx);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+main{flex:1;overflow-y:auto;padding:14px 16px 24px}
+h2{font-size:26px;margin:4px 0 10px;line-height:1.25}h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 10px}.mu{color:var(--mu);font-size:14px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:22px;padding:18px;margin-bottom:14px}
+.sky{position:relative;border-radius:28px;overflow:hidden;height:250px;margin-bottom:14px;background:linear-gradient(#141a45,#2e2b6b)}
+.sky .dawn{position:absolute;inset:0;background:linear-gradient(#ff9a7a,#ffd9a0);opacity:var(--p)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sky .ov{position:absolute;right:16px;top:12px;text-align:right;color:#fff}
+.sky .ov .big{text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.big{font-size:56px;font-weight:800;line-height:1}
+.ph{position:absolute;left:14px;top:14px;width:64px;height:64px;border-radius:50%;border:3px solid var(--ho);object-fit:cover;background:var(--sf2)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:linear-gradient(135deg,var(--co),var(--ho));color:#2a1406;border:0;border-radius:18px;padding:16px 18px;font-weight:700;width:100%;margin-top:8px;font-size:18px}
+.btn.g{background:var(--sf2);color:var(--tx)}.btn.d{background:transparent;border:1px solid var(--co);color:var(--co);font-size:15px;padding:11px}
+.sos{background:linear-gradient(135deg,#ff6f61,#ff9a5a);box-shadow:0 8px 24px rgba(255,111,97,.3);font-size:20px;padding:20px;margin:0 0 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.chip{border:1px solid var(--bd);background:var(--sf);border-radius:18px;padding:15px 14px;font-size:17px;text-align:left;width:100%;margin-bottom:8px}
+.row .chip{width:auto;min-width:44%;text-align:center}
+.chip.ok{background:var(--mi);color:#082a21;border-color:var(--mi);font-weight:700}.chip.no{background:#7a2f3c;border-color:var(--co)}
+nav{display:flex;margin:0 12px 10px;background:var(--sf);border:1px solid var(--bd);border-radius:24px}
+nav button{flex:1;border:0;background:none;padding:8px 0;font-size:12px;color:var(--mu)}
+nav button b{display:block;font-size:22px;font-weight:400}nav .on{color:var(--ho);font-weight:700}
+.moods{display:flex;justify-content:space-between}.moods button{font-size:30px;background:var(--sf2);border:2px solid transparent;border-radius:18px;width:17.5%;aspect-ratio:1;padding:0}
+.moods button.on{border-color:var(--ho)}
+.breath{width:150px;height:150px;border-radius:50%;margin:16px auto;background:radial-gradient(var(--mi),transparent 70%);display:grid;place-items:center;font-weight:700;transition:transform 4s ease-in-out}
+.shelf{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.shelf>div{flex:none;text-align:center;font-size:13px;position:relative}
+.shelf img{width:90px;height:90px;object-fit:cover;border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;flex:1}
+.grid button{aspect-ratio:1;border:0;border-radius:4px;background:var(--sf2);padding:0}.grid button.on{background:var(--ho)}.grid button.pl{outline:2px solid var(--mi)}
+.lab{font-size:10px;color:var(--mu);width:26px;flex:none;line-height:1.9}
+input[type=range]{width:100%}textarea{font:inherit;width:100%;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:11px}
+.arena{position:relative;height:200px;background:rgba(0,0,0,.25);border-radius:18px;overflow:hidden;margin:8px 0}
+.tap{position:absolute;width:60px;height:60px;border-radius:50%;border:0;background:var(--ho);font-size:28px}
+.bub{position:absolute;bottom:-50px;width:52px;height:52px;border-radius:50%;border:0;background:radial-gradient(circle at 30% 30%,#fffa,var(--mi));animation:rise 4s linear forwards}
+@keyframes rise{to{transform:translateY(-270px)}}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.mem button{aspect-ratio:1;border:0;border-radius:14px;background:var(--sf2);font-size:28px}
+.warn{border-color:var(--co)}.lbl{display:block;text-align:center}
+.pw{display:flex;gap:6px;margin-top:8px}.pw button{flex:1;background:var(--sf2);border:0;border-radius:12px;padding:8px 0;font-size:13px}
+:focus-visible{outline:3px solid var(--mi);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
+.num{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.num button{aspect-ratio:1.3;border:0;border-radius:14px;background:var(--sf2);font-size:26px;font-weight:700}.sim{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.sim button{aspect-ratio:1.4;border:0;border-radius:18px;opacity:.55}.md{position:fixed;inset:0;background:rgba(10,12,40,.88);display:grid;place-items:center;z-index:20;padding:20px}.md>div{background:var(--sf);border:1px solid var(--ho);border-radius:26px;padding:26px;text-align:center;max-width:420px}.sw{display:flex;gap:10px;margin:12px 0}.sw button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;padding:0}.sw button.on{border-color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}.cd{aspect-ratio:1;border:0;border-radius:10px;font-size:12px;padding:0;background:var(--sf2);color:var(--tx)}.cg{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0}.cg button{aspect-ratio:1;border:0;border-radius:12px;background:var(--sf2);font-size:26px;padding:0}.cg button.s{outline:3px solid var(--ho)}input[type=text],input[type=time]{font:inherit;width:100%;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:12px}</style></head><body><div id="app"><header><b>🌅 <span id='nm'>Vyushti</span></b><button class="lg" id="lg"></button></header><main id="m"></main><nav id="nav"></nav></div>
+<script>
+var KEY="dawn_v3",S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(S){S.why=S.why||{k:3,n:""};S.rem=S.rem||[];S.name=S.name||""}
+var LANG=S&&S.lang||((navigator.language||"en").slice(0,2)=="hi"?"hi":"en");
+function L(a,b){return LANG=="hi"?b:a}
+function T(s){var p=s.split("|");return LANG=="hi"?(p[1]||p[0]):p[0]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast(L("Storage full","स्टोरेज भर गया"))}}
+function $(i){return document.getElementById(i)}
+function iso(d){return d.toISOString().slice(0,10)}
+function today(){return iso(new Date())}
+function dayNum(){return Math.floor((new Date(today())-new Date(S.start))/864e5)+1}
+function toast(t){var d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);background:#ffd08a;color:#2a1406;padding:10px 18px;border-radius:99px;font-weight:700;z-index:9;text-align:center";document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+function streak(){var s=0,i=new Date(today());if(S.clean.indexOf(today())<0)i.setDate(i.getDate()-1);while(S.clean.indexOf(iso(i))>-1){s++;i.setDate(i.getDate()-1)}return s}
+
+var GI=[];
+/* ---------- setup: 4 quick taps ---------- */
+var TS=[["Right after waking (5–8 am)|उठते ही (सुबह 5–8)","06:45"],["Morning (8 am–12)|सुबह (8–12)","10:30"],["Afternoon (12–4 pm)|दोपहर (12–4)","12:30"],["Evening (4–8 pm)|शाम (4–8)","16:30"],["Night (8–11 pm)|रात (8–11)","20:00"],["Late night (11 pm–4 am)|देर रात (11–4)","22:30"]];
+var WHYK=["My kids|मेरे बच्चे","My partner|मेरे जीवनसाथी","My parents|मेरे माता-पिता","Myself|खुद","My health|मेरी सेहत","My future|मेरा भविष्य"];
+var DN=["your kids|अपने बच्चों","your partner|अपने जीवनसाथी","your parents|अपने माता-पिता","yourself|खुद","your health|अपनी सेहत","your future|अपने भविष्य"];
+var QS=[
+{k:"sub",t:"What do you want to quit?|आप क्या छोड़ना चाहते हैं?",o:["Alcohol|शराब","Cannabis|भांग / गांजा","Opioids|अफीम / ओपिओइड","Stimulants|उत्तेजक नशा","Tobacco|तंबाकू / निकोटीन","Pills|गोलियाँ","Something else|कुछ और"]},
+{k:"time",t:"When does the urge usually start?|तलब आमतौर पर कब शुरू होती है?",o:TS.map(function(x){return x[0]})},
+{k:"place",t:"Where are you then?|तब आप कहाँ होते हैं?",o:["In my bedroom|बेडरूम में","Other rooms at home|घर के दूसरे कमरे में","Outside|बाहर","Work or school|काम या स्कूल","A friend’s place|दोस्त के यहाँ"]},
+{k:"why",t:"Who are you doing this for?|आप यह किसके लिए कर रहे हैं?",o:WHYK}];
+var step=0,ans={};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function onboard(){
+ $("nav").innerHTML="";
+ if(step>=QS.length){
+  $("m").innerHTML="<div class='card'><h2>"+L("Their name? (optional)","उनका नाम? (वैकल्पिक)")+"</h2><p class='mu'>"+L("Type a name or a few words, like “Aanya” or “my family”. I’ll use it to remind you why.","एक नाम या कुछ शब्द लिखें, जैसे “आन्या” या “मेरा परिवार”। मैं इससे आपको वजह याद दिलाऊँगा।")+"</p><input type='text' id='wn' maxlength='30'><button class='btn' id='wgo'>"+L("Start","शुरू करें")+"</button></div>";
+  $("wgo").onclick=function(){var n=$("wn").value.trim().slice(0,30);S={start:today(),ans:ans,lang:LANG,name:"",why:{k:ans.why,n:n},clean:[today()],best:0,logs:[],pose:0,skel:null,seen:[],last:[],urges:0,medals:[],selfies:[],j:[],notif:false,rem:[{t:TS[ans.time][1],on:1,d:""}]};save();sfx("up");render()};return}
+ var q=QS[step];
+ $("m").innerHTML=(step==0?"<h2 style='font-size:34px'>Vyushti</h2><p>"+L("Quit one day at a time. No lectures. Four quick taps and we begin.","एक-एक दिन करके छोड़ें। कोई भाषण नहीं। चार छोटे टैप और हम शुरू करते हैं।")+"</p>":"")+
+ "<div class='card'><p class='mu'>"+(step+1)+" / "+(QS.length+1)+"</p><h2>"+T(q.t)+"</h2>"+q.o.map(function(o,i){return "<button class='chip' data-i='"+i+"'>"+T(o)+"</button>"}).join("")+"</div>"+
+ (step==0?"<p class='mu'>"+L("Safety: stopping alcohol, sleeping pills or opioids suddenly can be dangerous. If you use them daily, see a doctor first.","सुरक्षा: शराब, नींद की गोलियाँ या ओपिओइड अचानक बंद करना खतरनाक हो सकता है। रोज़ लेते हों तो पहले डॉक्टर से मिलें।")+"</p>":"");
+ document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){ans[q.k]=+b.dataset.i;sfx("blip");step++;onboard()}});
+}
+
+/* ---------- personal “why” ---------- */
+var WL=["Do it for {n}. One more day.|{n} के लिए। बस एक और दिन।","Think of {n}. That is your reason to say no.|{n} के बारे में सोचिए। ना कहने की यही वजह है।","Every clean day is a gift to {n}.|हर साफ़ दिन {n} के लिए तोहफ़ा है।","Keep going for {n}.|{n} के लिए चलते रहिए।","When it gets hard, picture {n} smiling.|मुश्किल हो तो {n} को मुस्कुराते हुए सोचिए।","Your best self is for {n}.|आपका सबसे अच्छा रूप {n} के लिए है।","Today you chose {n} again.|आज आपने फिर {n} को चुना।","Fight for {n}. It is worth it.|{n} के लिए लड़िए। यह इसके लायक है।"];
+function whyName(){var w=S.why||{k:3,n:""};return esc((w.n&&w.n.trim())||T(DN[w.k]))}
+function whyLine(day){var w=S.why||{k:3,n:""},i=((day==null?dayNum():day)+w.k)%WL.length;return T(WL[i]).replace(/\{n\}/g,whyName())}
+function whyCard(){return "<div class='card' style='margin-top:14px;border-color:var(--ho)'><p class='mu'>💛 "+L("Remember why","याद रखें क्यों")+"</p><h3>"+whyLine()+"</h3></div>"}
+/* ---------- danger-time reminders ---------- */
+var SV=["drink|पीना","use cannabis|भांग लेना","use opioids|ओपिओइड लेना","use|लेना","smoke|पीना","take those pills|वो गोलियाँ लेना","use it|लेना"];
+var RM=["It’s your hard time. Don’t {v} today. You can do this.|यह आपका कठिन समय है। आज वापस मत जाइए। आप कर सकते हैं।","Hey friend, pause. Don’t {v} today.|दोस्त, रुकिए। आज वापस मत जाइए।","This urge will pass in 15 minutes. Open Vyushti.|यह तलब 15 मिनट में गुज़र जाएगी। व्युष्टि खोलिए।","Remember why: {w}|याद रखिए क्यों: {w}","Don’t {v} today. Your streak is {s} days!|आज वापस मत जाइए। आपकी लकीर {s} दिन की है!","Take a breath. Then do one small task.|एक साँस लीजिए। फिर एक छोटा काम कीजिए।","You have beaten this hour before. Beat it again.|आपने इस घड़ी को पहले हराया है। फिर हराइए।","Time to win again. Tap the red button if you need help.|फिर जीतने का समय। मदद चाहिए तो लाल बटन दबाइए।"];
+function remMsg(){var v=T(SV[S.ans.sub]||SV[6]),r=T(RM[Math.floor(Math.random()*RM.length)]);return r.replace("{v}",v).replace("{w}",whyLine().replace(/&#39;/g,"’")).replace("{s}",streak())}
+function fireRem(){var m=remMsg();try{if("Notification" in window&&Notification.permission=="granted")new Notification("Vyushti",{body:m})}catch(e){}sfx("power");modal(m,"⏰")}
+function remCard(){
+ var h="<div class='card'><h3>⏰ "+L("Danger-time reminders","कठिन समय के रिमाइंडर")+"</h3><p class='mu'>"+L("Add the times you feel weakest. I’ll remind you every day not to give in.","वे समय जोड़ें जब आप सबसे कमज़ोर होते हैं। मैं हर दिन याद दिलाऊँगा कि हार न मानें।")+"</p>";
+ (S.rem||[]).forEach(function(r,i){h+="<div style='display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd)'><b style='font-size:22px;flex:1'>"+r.t+"</b><button class='chip' style='width:auto;margin:0;padding:8px 14px' data-rt='"+i+"'>"+(r.on?"🔔 "+L("On","चालू"):"🔕 "+L("Off","बंद"))+"</button><button class='chip' style='width:auto;margin:0;padding:8px 14px' data-rdel='"+i+"'>✕</button></div>"});
+ return h+"<div class='row' style='margin-top:10px;align-items:center'><input type='time' id='rti' value='21:00'><button class='btn' id='radd' style='margin:0'>+ "+L("Add time","समय जोड़ें")+"</button></div><div class='row'><button class='btn g' id='rperm'>🔔 "+L("Allow alerts","अलर्ट की अनुमति")+"</button><button class='btn g' id='rtest'>"+L("Test it","टेस्ट करें")+"</button></div><p class='mu' style='margin-top:8px'>"+L("Alerts show while the app is open. The Android app will send them in the background.","अलर्ट ऐप खुला होने पर दिखते हैं। Android ऐप में ये बैकग्राउंड में भी आएँगे।")+"</p></div>";
+}
+function nameCard(){return "<div class='card'><h3>"+L("My name (for my certificate)","मेरा नाम (प्रमाणपत्र के लिए)")+"</h3><input type='text' id='nmi' maxlength='30' value='"+esc(S.name||"")+"'><h3 style='margin-top:12px'>"+L("Who I do this for","मैं यह किसके लिए करता/करती हूँ")+"</h3><input type='text' id='wni' maxlength='30' value='"+esc((S.why&&S.why.n)||"")+"'></div>"}
+/* ---------- grand 90-day finale ---------- */
+function confetti(ms){var cv=document.createElement("canvas");cv.width=window.innerWidth||360;cv.height=window.innerHeight||640;cv.style.cssText="position:fixed;inset:0;z-index:30;pointer-events:none";document.body.appendChild(cv);var c=cv.getContext("2d"),P=[],cols=["#ffd08a","#ff8e72","#8be0c3","#9fb4ff","#ffffff"],i,t=0;for(i=0;i<140;i++)P.push({x:Math.random()*cv.width,y:-Math.random()*cv.height,s:4+Math.random()*6,v:2+Math.random()*4,w:Math.random()*2-1,c:cols[i%5]});var iv=setInterval(function(){t+=33;c.clearRect(0,0,cv.width,cv.height);P.forEach(function(p){p.y+=p.v;p.x+=p.w+Math.sin(t/300+p.s);if(p.y>cv.height)p.y=-10;c.fillStyle=p.c;c.fillRect(p.x,p.y,p.s,p.s*1.6)});if(t>ms){clearInterval(iv);cv.remove()}},33)}
+function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang=LANG=="hi"?"hi-IN":"en-IN";u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function finale(){
+ var n=streak(),nm=S.name||"",d=document.createElement("div"),sk=JSON.parse(JSON.stringify(getSk()));sk.acc=2;
+ var say=L("Congratulations"+(nm?", "+nm:"")+". "+n+" days. You did the hardest thing, and you are free. I am so proud of you.","बधाई हो"+(nm?", "+nm:"")+"। "+n+" दिन। आपने सबसे मुश्किल काम कर दिखाया और आप आज़ाद हैं। मुझे आप पर बहुत गर्व है।");
+ d.className="md";d.style.overflowY="auto";
+ d.innerHTML="<div style='border:3px double #ffd08a;max-width:380px;background:linear-gradient(#232a63,#12163a)'><div style='font-size:12px;letter-spacing:3px;color:#ffd08a'>"+L("CERTIFICATE OF FREEDOM","आज़ादी का प्रमाणपत्र")+"</div><svg viewBox='0 0 100 140' width='120' height='168'>"+figSVG(sk,true,n)+"</svg><p style='margin:0;font-size:14px'>"+L("Awarded to","प्रदान किया गया")+"</p><h2 style='margin:4px 0;font-size:30px;color:#ffd08a'>"+(nm?esc(nm):L("You","आपको"))+"</h2><p style='font-weight:600'>"+n+L(" days clean. You did the hardest thing."," दिन साफ़। आपने सबसे मुश्किल काम कर दिखाया।")+"</p><p>"+L("You are free. You don’t need this app anymore. When you feel ready, you can uninstall Vyushti and live your life.","आप आज़ाद हैं। अब आपको इस ऐप की ज़रूरत नहीं। जब आप तैयार हों, व्युष्टि अनइंस्टॉल करके अपनी ज़िंदगी जिएँ।")+"</p><p class='mu'>"+today()+"</p><button class='btn g' id='fv'>🔊 "+L("Hear your message","अपना संदेश सुनें")+"</button><button class='btn' id='fc'>"+L("Thank you","धन्यवाद")+"</button></div>";
+ document.body.appendChild(d);
+ d.querySelector("#fv").onclick=function(){speak(say)};d.querySelector("#fc").onclick=function(){try{speechSynthesis.cancel()}catch(e){}d.remove()};
+ [523,659,784,1047,784,1047,1319,1568].forEach(function(f,i){setTimeout(function(){tone(f,.35,"square",0,.09);tone(f/2,.35,"triangle",0,.1)},i*220)});
+ confetti(9000);setTimeout(function(){speak(say)},2200);
+}
+/* ---------- daily tips: very simple words ---------- */
+var PL=["Move your bed a little. Change the light. Take things out of your room.|बिस्तर थोड़ा हिलाएँ। रोशनी बदलें। कमरे से चीज़ें बाहर रखें।",
+"Move the chair or table where you sit. Put a plant there. Throw old things out.|जहाँ बैठते हैं वहाँ कुर्सी या मेज़ हिलाएँ। पौधा रखें। पुरानी चीज़ें फेंकें।",
+"Walk a new way today. Pick a safe place to go, like a park.|आज नए रास्ते से जाएँ। जाने की एक सुरक्षित जगह चुनें, जैसे पार्क।",
+"Sit in a new place at break. Walk or drink tea.|ब्रेक में नई जगह बैठें। टहलें या चाय पिएँ।",
+"Tell one friend. Say: “Not now, let’s eat.”|एक दोस्त को बताएँ। कहें: “अभी नहीं, चलो खाते हैं।”"];
+var TM="Your hard time is {t}. Do something else for 10 minutes. Walk, wash or call a friend.|आपका कठिन समय है {t}। 10 मिनट कुछ और करें। टहलें, नहाएँ या दोस्त को फ़ोन करें।";
+var RT=["After waking, drink water and stand in the sun first.|उठते ही पानी पिएँ और पहले धूप में खड़े हों।","Keep your hands busy mid-morning: tea, a walk, a short call.|सुबह के बीच हाथ व्यस्त रखें: चाय, सैर, छोटा फ़ोन।","After lunch, brush your teeth and walk 5 minutes.|दोपहर के खाने के बाद ब्रश करें और 5 मिनट टहलें।","When the day ends, wash your face, change clothes, go outside.|दिन खत्म होते ही मुँह धोएँ, कपड़े बदलें, बाहर जाएँ।","At night, keep your phone in another room and play music.|रात में फ़ोन दूसरे कमरे में रखें और संगीत बजाएँ।","Late at night, dim the lights and go to bed early. Sleep beats urges.|देर रात रोशनी कम करें और जल्दी सो जाएँ। नींद तलब को हराती है।"];
+var J=[
+["Hi, friend|नमस्ते दोस्त","Every day you say no is a win.|हर दिन जब आप ना कहते हैं, वह जीत है।","Tap how you feel. Then take a selfie in Me.|बताइए कैसा लग रहा है। फिर Me में सेल्फ़ी लीजिए।"],
+["Change the place|जगह बदलें","Your brain loves old places. Change the place and it forgets.|दिमाग को पुरानी जगहें याद रहती हैं। जगह बदलो तो वह भूल जाता है।",null],
+["Beat the clock|घड़ी को हराएँ","Your body thinks it is “that time”. That is just a habit. Do something fun then.|शरीर सोचता है “वही समय हुआ”। यह बस आदत है। तब कुछ मज़ेदार करें।",null],
+["Break the link|कड़ी तोड़ें","Something always comes just before. Break that link.|ठीक पहले हमेशा कुछ होता है। उस कड़ी को तोड़ें।",null],
+["Wait 15 minutes|15 मिनट रुकें","An urge is like a wave. It goes up, then it goes down.|तलब लहर जैसी है। ऊपर जाती है, फिर नीचे आती है।","Next urge: press the red button and wait.|अगली तलब पर लाल बटन दबाएँ और रुकें।"],
+["Sleep and food|नींद और खाना","A tired, hungry body wants it more.|थके, भूखे शरीर को ज़्यादा तलब होती है।","Sleep on time. Eat 3 meals. Walk a little.|समय पर सोएँ। तीन बार खाएँ। थोड़ा टहलें।"],
+["One week! Wow|एक हफ़्ता! वाह","You did 7 days. Look at your medals!|आपने 7 दिन पूरे किए। अपने मेडल देखिए!","Tell one person. Let them clap for you.|किसी एक को बताइए। उन्हें ताली बजाने दीजिए।"],
+["Friends|दोस्त","Good friends help. Some friends pull you back.|अच्छे दोस्त मदद करते हैं। कुछ दोस्त वापस खींचते हैं।","Message a friend who is kind to you.|ऐसे दोस्त को संदेश भेजें जो आपके साथ अच्छा है।"],
+["If you fall|अगर गिर जाएँ","Falling is okay. Get up the same day.|गिरना ठीक है। उसी दिन उठ जाएँ।","Pick one person you will call if you fall.|एक इंसान चुनें जिसे गिरने पर फ़ोन करेंगे।"],
+["You are strong|आप मज़बूत हैं","Every clean day makes you stronger.|हर साफ़ दिन आपको और मज़बूत बनाता है।","Give yourself a small treat today.|आज खुद को छोटा तोहफ़ा दें।"]];
+J=J.concat([
+["Your new routine|नई दिनचर्या","Habits stick when they have a place in your day.|आदतें तब टिकती हैं जब उनकी दिन में जगह हो।","Pick one fixed time for a walk every day.|हर दिन टहलने का एक तय समय चुनें।"],
+["Eat on time|समय पर खाएँ","A full stomach makes a calm mind.|भरा पेट शांत मन देता है।","Eat breakfast today. Do not skip it.|आज नाश्ता करें। छोड़ें नहीं।"],
+["Drink water|पानी पिएँ","Thirst can feel like an urge.|प्यास भी तलब जैसी लग सकती है।","Drink a full glass before you decide anything.|कुछ तय करने से पहले एक पूरा गिलास पानी पिएँ।"],
+["Two weeks!|दो हफ़्ते!","14 days. Your sleep and mood are getting better.|14 दिन। आपकी नींद और मूड बेहतर हो रहे हैं।","Look at the calendar. Smile at the green.|कैलेंडर देखें। हरे डिब्बों पर मुस्कुराएँ।"],
+["Save money|पैसे बचाएँ","The money you do not spend is yours now.|जो पैसा खर्च नहीं हुआ वह अब आपका है।","Put today’s saved money in a jar.|आज का बचा पैसा एक डिब्बे में डालें।"],
+["Say it out loud|ज़ोर से कहें","Say your reason out loud. Words give power.|अपनी वजह ज़ोर से बोलें। शब्दों में ताकत होती है।","Read your reason on Home out loud.|Home पर लिखी अपनी वजह ज़ोर से पढ़ें।"],
+["Help someone|किसी की मदद करें","Helping others makes you feel strong.|दूसरों की मदद आपको मज़बूत महसूस कराती है।","Do one small kind thing today.|आज एक छोटी सी अच्छाई करें।"],
+["Tough days come|कठिन दिन आएँगे","Some days will be hard. That is normal. You know what to do.|कुछ दिन कठिन होंगे। यह सामान्य है। आपको पता है क्या करना है।","Write your 3 best tools for hard days.|कठिन दिनों के लिए अपने 3 सबसे अच्छे उपाय लिखें।"],
+["A new hobby|नया शौक","A hobby fills the gap the habit left.|शौक उस खाली जगह को भरता है जो आदत ने छोड़ी।","Try something new for 20 minutes.|कुछ नया 20 मिनट आज़माएँ।"],
+["Almost 3 weeks|लगभग 3 हफ़्ते","The habit clock is getting quiet.|आदत की घड़ी शांत हो रही है।","Tell someone how you feel now.|किसी को बताएँ कि अब आप कैसा महसूस करते हैं।"]]);
+function jIdx(d){return d<=J.length?d-1:4+((d-J.length-1)%(J.length-4))}
+function stepTxt(d){var i=jIdx(d),a=S.ans;if(i==1)return T(PL[a.place]||PL[0]);if(i==2)return T(TM).replace("{t}",T((TS[a.time]||TS[0])[0]));if(i==3)return T(RT[a.time]||RT[0]);return T(J[i][2])}
+
+/* ---------- jointed stick figure ---------- */
+var POSES=[[50,24,50,40,50,82,34,36,24,26,66,36,76,26,40,102,36,124,60,102,64,124],[50,24,50,40,50,82,30,52,28,34,70,52,72,34,42,102,40,124,58,102,60,124],[50,24,50,40,50,82,32,38,22,28,66,62,78,72,34,100,26,118,62,102,72,114],[50,14,50,30,50,72,32,24,22,12,68,24,78,12,36,86,28,98,64,86,72,98]];
+var COLS=["#ffd08a","#8be0c3","#ff8e72","#9fb4ff","#f6efe6"];
+function getSk(){if(!S.skel)S.skel={p:POSES[0].slice(),c:COLS[0],acc:0};return S.skel}
+function figSVG(sk,medal,sc){
+ var p=sk.p,c=sk.c,P=function(i){return p[2*i]+","+p[2*i+1]},hx=p[0],hy=p[1];
+ var s="<g stroke='"+c+"' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'><polyline points='"+P(0)+" "+P(1)+" "+P(2)+"'/><polyline points='"+P(1)+" "+P(3)+" "+P(4)+"'/><polyline points='"+P(1)+" "+P(5)+" "+P(6)+"'/><polyline points='"+P(2)+" "+P(7)+" "+P(8)+"'/><polyline points='"+P(2)+" "+P(9)+" "+P(10)+"'/><circle cx='"+hx+"' cy='"+hy+"' r='13' fill='#12163a'/><path d='M"+(hx-5)+" "+(hy+4)+" Q"+hx+" "+(hy+9)+" "+(hx+5)+" "+(hy+4)+"' stroke-width='3'/><circle cx='"+(hx-5)+"' cy='"+(hy-3)+"' r='1.6' fill='"+c+"' stroke='none'/><circle cx='"+(hx+5)+"' cy='"+(hy-3)+"' r='1.6' fill='"+c+"' stroke='none'/></g>";
+ if(sk.acc==1)s+="<path d='M"+(hx-14)+" "+(hy-5)+" Q"+hx+" "+(hy-25)+" "+(hx+14)+" "+(hy-5)+" Z' fill='"+c+"' stroke='"+c+"' stroke-width='2'/><line x1='"+(hx-14)+"' y1='"+(hy-5)+"' x2='"+(hx+20)+"' y2='"+(hy-5)+"' stroke='"+c+"' stroke-width='4' stroke-linecap='round'/>";
+ if(sk.acc==2)s+="<polygon points='"+(hx-12)+","+(hy-10)+" "+(hx-12)+","+(hy-23)+" "+(hx-6)+","+(hy-16)+" "+hx+","+(hy-25)+" "+(hx+6)+","+(hy-16)+" "+(hx+12)+","+(hy-23)+" "+(hx+12)+","+(hy-10)+"' fill='#ffd08a' stroke='#c98a1f' stroke-width='1.5'/>";
+ if(medal){var mx=p[2],my=p[3]+22;s+="<line x1='"+(mx-6)+"' y1='"+(my-16)+"' x2='"+mx+"' y2='"+my+"' stroke='#ff8e72' stroke-width='3'/><line x1='"+(mx+6)+"' y1='"+(my-16)+"' x2='"+mx+"' y2='"+my+"' stroke='#ff8e72' stroke-width='3'/><circle cx='"+mx+"' cy='"+(my+6)+"' r='9' fill='#ffd08a' stroke='#c98a1f' stroke-width='2'/><text x='"+mx+"' y='"+(my+10)+"' text-anchor='middle' font-size='11' font-weight='700' fill='#6b3d06'>"+(sc||"")+"</text>"}
+ return s;
+}
+var MS=[1,3,7,14,30,90];
+function medalFor(n){return MS.filter(function(m){return m<=n}).pop()}
+function checkMedals(){var s=Math.max(streak(),S.best),got=0;MS.forEach(function(n){if(n<=s&&!S.medals.some(function(m){return m.n==n})){S.medals.push({n:n,sk:JSON.parse(JSON.stringify(getSk())),d:today()});got=n}});if(got){save();sfx("up");modal("🏅 "+L("New medal: ","नया मेडल: ")+got+L(" days! "," दिन! ")+pr(false),"🏅");confetti(3000)}}
+
+/* ---------- praise: hundreds of unique lines ---------- */
+var PR={o:[["Wow!","Yes!","Look at you!","Great job!","Hooray!","You did it!","Amazing!","Boom!","High five!","Good for you!","Superstar!","Nice one!"],["वाह!","हाँ!","देखिए आपको!","बहुत बढ़िया!","हुर्रे!","आपने कर दिखाया!","कमाल!","ज़बरदस्त!","हाई फ़ाइव!","शाबाश!","सुपरस्टार!","बढ़िया!"]],
+m:[["You said no today.","You were strong today.","Today was a clean day.","You kept your promise.","You chose yourself.","Your body says thank you.","Your brain is getting healthier.","Your family would be proud.","One more day is done.","You beat the urge.","You did the hard thing.","You stayed on your path.","You are braver than you think.","You made today count."],["आज आपने ना कहा।","आज आप मज़बूत रहे।","आज का दिन साफ़ रहा।","आपने अपना वादा निभाया।","आपने खुद को चुना।","आपका शरीर शुक्रिया कह रहा है।","आपका दिमाग और स्वस्थ हो रहा है।","आपका परिवार गर्व करेगा।","एक और दिन पूरा हुआ।","आपने तलब को हरा दिया।","आपने मुश्किल काम कर दिखाया।","आप अपने रास्ते पर टिके रहे।","आप जितना सोचते हैं उससे ज़्यादा बहादुर हैं।","आपने आज का दिन सार्थक बनाया।"]],
+c:[["Be proud.","Sleep well tonight.","Do it again tomorrow.","Keep going, friend.","One day at a time.","You are not alone.","Smile, you earned it.","Tomorrow will be easier.","Drink water and rest.","I believe in you."],["गर्व कीजिए।","आज चैन से सोइए।","कल फिर यही कीजिए।","चलते रहिए, दोस्त।","एक-एक दिन करके।","आप अकेले नहीं हैं।","मुस्कुराइए, आपने कमाया है।","कल और आसान होगा।","पानी पिएँ और आराम करें।","मुझे आप पर भरोसा है।"]]};
+var PS={o:[["It’s okay.","Hey, listen.","Don’t be sad.","Friend,","Take a breath.","Stay with me."],["कोई बात नहीं।","सुनिए।","उदास मत हों।","दोस्त,","एक साँस लीजिए।","मेरे साथ रहिए।"]],
+m:[["One bad day is not a bad life.","You can start again right now.","Falling is part of walking.","Every try makes you stronger.","You are still on the path.","This does not erase your good days."],["एक बुरा दिन बुरी ज़िंदगी नहीं है।","आप अभी फिर शुरू कर सकते हैं।","गिरना चलने का हिस्सा है।","हर कोशिश आपको मज़बूत बनाती है।","आप अब भी रास्ते पर हैं।","इससे आपके अच्छे दिन मिटते नहीं।"]],
+c:[["Drink water. Tell someone.","Tomorrow is a new day.","Try again today.","I am still here.","Be kind to yourself."],["पानी पिएँ। किसी को बताएँ।","कल नया दिन है।","आज फिर कोशिश कीजिए।","मैं यहीं हूँ।","खुद के साथ नरमी बरतिए।"]]};
+function pr(slip){var d=slip?PS:PR,l=LANG=="hi"?1:0,r=function(a){return a[Math.floor(Math.random()*a.length)]};return r(d.o[l])+" "+r(d.m[l])+" "+r(d.c[l])}
+function modal(t,e){var d=document.createElement("div");d.className="md";d.innerHTML="<div><div style='font-size:46px'>"+(e||"🎉")+"</div><p style='font-size:20px;font-weight:600'>"+t+"</p><button class='btn'>OK</button></div>";d.querySelector("button").onclick=function(){d.remove()};document.body.appendChild(d)}
+
+/* ---------- screens ---------- */
+var MOODS=["😣","😟","😐","🙂","😄"];
+function sky(){
+ var s=streak(),p=Math.min(1,.12+s/30*.88),cy=150-p*70,st="",ph=S.selfies.length?S.selfies[S.selfies.length-1].u:"";
+ for(var i=0;i<14;i++)st+="<circle cx='"+(i*23+10)+"' cy='"+(10+(i*37)%70)+"' r='1.3' fill='#fff' opacity='"+((1-p)*.9)+"'/>";
+ return "<div class='sky' style='--p:"+p.toFixed(2)+"'><div class='dawn'></div><svg viewBox='0 0 320 250'>"+st+"<circle cx='248' cy='"+(cy+60)+"' r='30' fill='#fff1c9'/><circle cx='248' cy='"+(cy+60)+"' r='46' fill='#ffd08a' opacity='.25'/><path d='M0 205 Q60 175 120 197 T240 191 T320 201 V250 H0Z' fill='#1b2152'/><path d='M0 228 Q80 208 160 224 T320 220 V250 H0Z' fill='#12163a'/><g id='fg' transform='translate(52,88) scale(.85)' style='cursor:pointer'>"+figSVG(getSk(),s>=3,medalFor(s))+"</g></svg>"+(ph?"<img class='ph' src='"+ph+"' alt=''>":"")+"<div class='ov'><div class='big'>"+s+"</div><div style='font-weight:600'>"+(s==1?L("day","दिन"):L("days clean","दिन साफ़"))+"</div></div></div>";
+}
+function home_(){
+ var d=dayNum(),j=J[jIdx(d)],done=S.clean.indexOf(today())>-1,lm=S.logs.length&&S.logs[S.logs.length-1].d==today()?S.logs[S.logs.length-1].m:-1;
+ return sky()+"<div class='pw' style='margin:-6px 0 14px'>"+["💪","🙌","🕺","🦘"].map(function(e,i){return "<button data-pose='"+i+"'>"+e+"</button>"}).join("")+"<button id='hed'>✏️</button></div>"+
+ "<button class='btn sos' id='sos'>🆘 "+L("I need help now","मुझे अभी मदद चाहिए")+"</button>"+
+ "<div class='card'><h3>"+L("How are you?","आप कैसे हैं?")+"</h3><div class='moods'>"+MOODS.map(function(m,k){return "<button data-m='"+k+"' class='"+(lm==k?"on":"")+"'>"+m+"</button>"}).join("")+"</div>"+(lm>=0&&lm<=1?"<button class='btn g' id='sos2'>"+L("Let’s feel better. Play something.","चलिए बेहतर महसूस करें। कुछ खेलें।")+"</button>":"")+"</div>"+
+ "<div class='card'><p class='mu'>"+L("Day ","दिन ")+d+": "+T(j[0])+"</p><p><b>"+T(j[1])+"</b></p><p>👉 "+stepTxt(d)+"</p></div>"+
+ (done?"<div class='card'><h3>🌟 "+L("Today is a win.","आज की जीत पक्की।")+"</h3></div>":"<button class='btn' id='win'>✅ "+L("I stayed clean today","आज मैं साफ़ रहा")+"</button>")+
+ whyCard()+
+ gradCard()+"<button class='btn d' id='slip'>"+L("I slipped","मैं फिसल गया")+"</button>";
+}
+function pickItem(){var g=Math.random()<.4,f=function(x){return !!x.run==g},pool=ITEMS.filter(function(x){return f(x)&&S.last.indexOf(x.k)<0});if(!pool.length)pool=ITEMS.filter(f);var it=pool[Math.floor(Math.random()*pool.length)];S.last.push(it.k);S.last=S.last.slice(-14);save();return it}
+function help_(){
+ if(SES){var it=SES.item;return "<h2>"+it.i+" "+T(it.t)+"</h2><div class='card'><div class='bar'><i id='pb' style='width:0%'></i></div><p class='mu' id='tl' style='margin-top:6px'>10:00</p><p class='mu'>"+L("Stay for 10 minutes. The urge gets smaller.","10 मिनट रुकिए। तलब छोटी हो जाती है।")+"</p><div id='gb'></div></div><div class='row'><button class='btn g' id='shuf'>🎲 "+L("Try another","कुछ और")+"</button><button class='btn d' id='stopS'>"+L("Stop","रोकें")+"</button></div><div class='card warn' style='margin-top:14px'><p style='margin:0'>"+L("Too hard? Call someone now. Tele-MANAS ","बहुत मुश्किल है? अभी किसी को फ़ोन करें। Tele-MANAS ")+"<b>14416</b></p></div>"}
+ return "<h2>"+L("I’m here","मैं यहीं हूँ")+"</h2><div class='card'><p>"+L("Do one thing for 10 minutes. The urge will get smaller.","10 मिनट कुछ एक करें। तलब छोटी हो जाएगी।")+"</p><button class='btn sos' id='startR' style='margin:0'>🎲 "+L("Start (random)","शुरू करें (कुछ भी)")+"</button></div><div class='card warn'><p style='margin:0'>"+L("Too hard? Call someone now. Tele-MANAS ","बहुत मुश्किल है? अभी किसी को फ़ोन करें। Tele-MANAS ")+"<b>14416</b></p></div>"+
+ "<div class='card'><h3>🎮 "+L("Games","गेम")+"</h3><div class='row'>"+ITEMS.filter(function(x){return x.run}).map(function(x){return "<button class='chip' data-it='"+x.k+"'>"+x.i+" "+T(x.t)+"</button>"}).join("")+"</div></div><details class='card'><summary><b>🏃 "+L("Tasks","काम")+" ("+ITEMS.filter(function(x){return !x.run}).length+")</b></summary><div class='row' style='margin-top:10px'>"+ITEMS.filter(function(x){return !x.run}).map(function(x){return "<button class='chip' data-it='"+x.k+"'>"+x.i+" "+T(x.t)+"</button>"}).join("")+"</div></details><div class='card'><div class='row'><button class='chip' id='tch'>🎯 "+L("Right choice","सही चुनें")+"</button><button class='chip' id='tbt'>🎵 "+L("Make a beat","धुन बनाएँ")+"</button></div></div>";
+}
+/* ---------- Right Choice: 24 cards ---------- */
+var SC=[
+["It’s your usual hour and it feels like “time”.|आपका रोज़ का समय है और लगता है “अब समय हो गया”।","Walk outside for 10 minutes|10 मिनट बाहर टहलें","Just one, to feel better|बस एक, अच्छा लगने के लिए","“Just one” starts it all again. The urge goes away in 15 minutes.|“बस एक” सब फिर शुरू कर देता है। तलब 15 मिनट में चली जाती है।"],
+["Stressful day. Your head is loud.|तनाव भरा दिन। दिमाग में शोर है।","Breathe slowly for 1 minute|1 मिनट धीरे-धीरे साँस लें","Use it to switch off|उसे लेकर दिमाग बंद करें","It calms you for an hour. Then you feel worse and sleep badly.|यह एक घंटे शांत करता है। फिर और बुरा लगता है और नींद खराब होती है।"],
+["Friends invite you to the old place.|दोस्त आपको पुरानी जगह बुलाते हैं।","Say “not today, let’s eat out”|कहें “आज नहीं, चलो खाने चलते हैं”","Go and “just watch”|जाएँ और “बस देखें”","Old places wake up old habits.|पुरानी जगहें पुरानी आदतें जगाती हैं।"],
+["You slipped last night.|कल रात आप फिसल गए।","Start again today and tell someone|आज फिर शुरू करें और किसी को बताएँ","Give up, it’s ruined|छोड़ दें, सब खराब हो गया","One bad night is not the end. Get up today.|एक बुरी रात अंत नहीं है। आज उठ जाएँ।"],
+["You can’t sleep and feel low.|नींद नहीं आ रही और मन उदास है।","Dim the lights, put the phone away|रोशनी कम करें, फ़ोन दूर रखें","Take something to sleep|सोने के लिए कुछ ले लें","Drink and drugs break your sleep. You wake up tired.|शराब और नशा नींद तोड़ते हैं। आप थके उठते हैं।"],
+["You find some old stash at home.|घर में पुराना सामान मिला।","Throw it away right now|अभी फेंक दें","Keep it, just in case|रख लें, कभी काम आएगा","What is close gets used. Far away is safe.|जो पास होता है वही इस्तेमाल होता है। दूर रहे तो सुरक्षित है।"],
+["Someone says “one won’t hurt”.|कोई कहता है “एक से कुछ नहीं होगा”।","“No thanks, I’m good”|“नहीं धन्यवाद, मैं ठीक हूँ”","“Okay, to be polite”|“ठीक है, शिष्टाचार के लिए”","You don’t owe anyone a yes.|आप किसी को हाँ कहने के पाबंद नहीं।"],
+["You feel bored and restless.|ऊब और बेचैनी हो रही है।","Play a game or call a friend|गेम खेलें या दोस्त को फ़ोन करें","Sit alone and wait|अकेले बैठकर इंतज़ार करें","Empty time lets the habit walk in. Fill it.|खाली समय में आदत घुस आती है। उसे भर दें।"],
+["You get paid today.|आज पैसे मिले।","Give some to family or save it|कुछ परिवार को दें या बचाएँ","Buy it, just this once|एक बार के लिए खरीद लें","That money is for your life, not for the habit.|वह पैसा आपकी ज़िंदगी के लिए है, आदत के लिए नहीं।"],
+["You wake up shaky and ashamed.|आप काँपते और शर्मिंदा उठते हैं।","Drink water, eat, see a doctor if it’s bad|पानी पिएँ, खाएँ, ज़्यादा हो तो डॉक्टर को दिखाएँ","Use again to feel normal|ठीक लगने के लिए फिर ले लें","Using again only delays the pain. Water and food heal.|फिर लेना दर्द टालता है। पानी और खाना ठीक करते हैं।"],
+["It’s a party and everyone is drinking.|पार्टी है और सब पी रहे हैं।","Hold a juice and stand by a friend|जूस हाथ में रखें और दोस्त के पास रहें","Hold a drink “for show”|“दिखाने को” गिलास पकड़ें","A real drink in your hand makes you want it.|हाथ में असली गिलास हो तो इच्छा बढ़ती है।"],
+["You fought with someone you love.|किसी अपने से झगड़ा हुआ।","Walk away, cool down, talk later|दूर हों, शांत हों, बाद में बात करें","Use it to forget the fight|झगड़ा भुलाने के लिए ले लें","It doesn’t fix the fight. The next one is worse.|इससे झगड़ा नहीं सुलझता। अगला और बुरा होता है।"],
+["You are alone at home on Sunday.|रविवार को घर पर अकेले हैं।","Plan a call, a walk or a movie|फ़ोन, सैर या फ़िल्म की योजना बनाएँ","Wait and see what happens|देखते हैं क्या होता है","Empty time is when urges win. A plan keeps you safe.|खाली समय में तलब जीतती है। योजना सुरक्षित रखती है।"],
+["You are clean 10 days and feel great.|10 दिन हो गए और बहुत अच्छा लग रहा है।","Keep going. Feeling good is the prize|चलते रहें। अच्छा लगना ही इनाम है","Reward myself with just one|इनाम में बस एक ले लूँ","One brings back the old trap.|एक वही पुराना जाल लौटा लाता है।"],
+["A friend offers a lift to the old spot.|दोस्त पुरानी जगह छोड़ने की पेशकश करता है।","Say no thanks and go home|मना करें और घर जाएँ","Go, I’ll only sit there|चलो, मैं बस बैठूँगा","Old places wake up old habits. Stay away for now.|पुरानी जगहें पुरानी आदतें जगाती हैं। अभी दूर रहें।"],
+["You think: “I can control it now.”|आप सोचते हैं: “अब मैं संभाल लूँगा।”","Remember: control means none at all|याद रखें: संभालना मतलब बिल्कुल नहीं","Try a little to test|थोड़ा लेकर जाँचूँ","Testing is how most people fall back.|जाँचना वही है जिससे ज़्यादातर लोग वापस गिरते हैं।"],
+["Your head says: “You deserve a treat.”|दिमाग कहता है: “तुम इनाम के हक़दार हो।”","Treat yourself to food or a movie|खाने या फ़िल्म से खुद को इनाम दें","The treat is using it|इनाम वही है, लेना","A real treat doesn’t hurt you tomorrow.|असली इनाम कल आपको चोट नहीं पहुँचाता।"],
+["You feel weak and tired in the afternoon.|दोपहर में कमज़ोरी और थकान है।","Eat a real meal and rest 20 minutes|पूरा खाना खाएँ और 20 मिनट आराम करें","Use it for energy|ताकत के लिए ले लें","Tired and hungry bodies want it more. Food first.|थके, भूखे शरीर को ज़्यादा तलब होती है। पहले खाना।"],
+["You are bored in your room.|कमरे में ऊब रहे हैं।","Go outside or tidy up for 10 minutes|बाहर जाएँ या 10 मिनट सफ़ाई करें","Scroll your phone for hours|घंटों फ़ोन चलाएँ","An empty mind drifts back to the habit.|खाली दिमाग आदत की ओर लौट जाता है।"],
+["You meet the old friend you used with.|वह पुराना साथी मिला जिसके साथ लेते थे।","Say hi and leave quickly|नमस्ते कहकर जल्दी निकलें","Chat for an hour|एक घंटा बात करें","Some people pull us back. Keep it short.|कुछ लोग हमें वापस खींचते हैं। मुलाकात छोटी रखें।"],
+["Your family asks: “How are you?”|परिवार पूछता है: “कैसे हो?”","Tell the truth, even if it is hard|सच बताएँ, चाहे मुश्किल हो","Say “fine” and hide|“ठीक हूँ” कहकर छुपाएँ","Secrets feed the habit. Truth brings helpers.|राज़ आदत को खिलाते हैं। सच से मददगार मिलते हैं।"],
+["A sad song makes you feel low.|उदास गाना सुनकर मन भारी है।","Play a happy song and move around|खुशनुमा गाना लगाएँ और हिलें-डुलें","Stay in the sadness|उदासी में डूबे रहें","Music and moving change your mood in minutes.|संगीत और हलचल मिनटों में मूड बदलते हैं।"],
+["You pass the shop and see it on the shelf.|दुकान पर वह चीज़ अलमारी में दिखी।","Look away and leave quickly|नज़र हटाएँ और जल्दी निकलें","Look at it for a while|थोड़ी देर देखूँ","Looking makes the urge grow. Leave first.|देखने से तलब बढ़ती है। पहले निकल जाएँ।"],
+["You missed a day of your plan.|योजना का एक दिन छूट गया।","Start again today. It’s only one day|आज फिर शुरू करें। बस एक दिन छूटा","Forget the whole plan|पूरी योजना छोड़ दें","One day is okay. Two days start a new habit.|एक दिन ठीक है। दो दिन नई आदत शुरू कर देते हैं।"],
+["You wake up feeling guilty about last night.|कल रात के पछतावे के साथ उठे हैं।","Forgive yourself, drink water, start fresh|खुद को माफ़ करें, पानी पिएँ, नई शुरुआत करें","Hide in bed all day|पूरा दिन बिस्तर में छुपे रहें","Guilt makes the urge louder. Kind words make it quiet.|ग्लानि तलब को तेज़ करती है। नरम बातें उसे शांत करती हैं।"],
+["You get a message from the person who sells it.|बेचने वाले का संदेश आया।","Block the number right now|अभी नंबर ब्लॉक करें","Just read it, no reply|बस पढ़ लूँ, जवाब नहीं दूँगा","Even reading it feeds the urge. Cut the link.|पढ़ना भी तलब को खुराक देता है। कड़ी काट दें।"],
+["You feel great and think you are cured.|आप बहुत अच्छा महसूस कर रहे हैं और खुद को ठीक समझ रहे हैं।","Keep your plan. Feeling great means it works|योजना जारी रखें। अच्छा लगना यानी वह काम कर रही है","Stop the app and the tasks|ऐप और काम बंद कर दूँ","You feel great because of your daily work. Don’t stop it.|आप रोज़ के काम की वजह से अच्छा महसूस करते हैं। उसे मत रोकिए।"],
+["Your child asks why you look sad.|आपका बच्चा पूछता है आप उदास क्यों हैं।","Hug them and say you are getting better|उसे गले लगाकर कहें कि आप ठीक हो रहे हैं","Snap and send them away|डाँटकर भेज दें","They love you. Your effort gives them hope.|वे आपसे प्यार करते हैं। आपकी कोशिश उनकी उम्मीद है।"],
+["You are very angry at your boss.|बॉस पर बहुत गुस्सा है।","Take a walk and write what you feel|टहलें और जो महसूस हो लिखें","Calm down with it tonight|आज रात उससे शांत हो लूँ","Anger passes. A bad crash the next day does not.|गुस्सा गुज़र जाता है। अगले दिन की बुरी हालत नहीं गुज़रती।"],
+["You see an ad for your old favorite.|पुरानी पसंदीदा चीज़ का विज्ञापन दिखा।","Skip it and open a game|आगे बढ़ें और कोई गेम खोलें","Watch the whole ad|पूरा विज्ञापन देखूँ","What you watch, you want. Change the screen fast.|जो देखते हैं वही चाहते हैं। स्क्रीन जल्दी बदल लें।"],
+["A doctor offers to help you quit.|डॉक्टर आपकी मदद की पेशकश करते हैं।","Say yes and go|हाँ कहें और जाएँ","I’ll do it all alone|मैं सब अकेले कर लूँगा","Help makes quitting safer and easier. It is a strong move.|मदद से छोड़ना सुरक्षित और आसान होता है। यह मज़बूत कदम है।"],
+["You have no money and feel low.|पैसे नहीं हैं और मन उदास है।","Call someone, walk, eat something|किसी को फ़ोन करें, टहलें, कुछ खाएँ","Borrow money for it|उसके लिए उधार ले लें","Borrowing for it makes the hole deeper.|उसके लिए उधार लेने से गड्ढा गहरा होता है।"],
+["It is late night and the urge is loud.|देर रात है और तलब तेज़ है।","Press the red button here and wait 10 minutes|यहाँ लाल बटन दबाएँ और 10 मिनट रुकें","Go out to find it|ढूँढने बाहर निकल जाएँ","Ten minutes of waiting makes the urge much smaller.|10 मिनट रुकने से तलब बहुत छोटी हो जाती है।"],
+["You got a promotion!|आपको प्रमोशन मिला!","Celebrate with family and cake|परिवार और केक के साथ मनाएँ","Celebrate the old way|पुराने तरीके से मनाएँ","Good news deserves a safe party.|अच्छी खबर के लिए सुरक्षित जश्न चाहिए।"]];
+var CH=null;
+function chStart(){var un=[];SC.forEach(function(x,i){if(S.seen.indexOf(i)<0)un.push(i)});if(un.length<5){S.seen=[];un=SC.map(function(x,i){return i})}un.sort(function(){return Math.random()-.5});CH={q:un.slice(0,5).map(function(i){return {i:i,x:SC[i],f:Math.random()<.5}}),i:0,sc:0,pick:-1}}
+function choose_(){
+ var left=SC.length-S.seen.length;
+ if(!CH)return "<h2>🎯 "+L("Right choice","सही चुनें")+"</h2><div class='card'><p>"+L("5 quick cards. Pick the smart choice. Right answer = victory sound!","5 छोटे कार्ड। समझदार चुनाव चुनिए। सही जवाब = जीत की धुन!")+"</p><p class='mu'>"+L("New cards left: ","नए कार्ड बाकी: ")+left+" / "+SC.length+"</p><button class='btn' id='cgo'>"+L("Start","शुरू करें")+"</button></div>";
+ if(CH.i>=CH.q.length)return "<h2>🏆 "+CH.sc+" / "+CH.q.length+"</h2><div class='card'><p>"+(CH.sc>=4?L("You think like a winner.","आप विजेता की तरह सोचते हैं।"):L("Each round makes it easier.","हर राउंड इसे आसान बनाता है।"))+"</p><button class='btn' id='cgo'>"+L("Play again","फिर खेलें")+"</button></div>";
+ var c=CH.q[CH.i],x=c.x,opts=c.f?[[x[2],0],[x[1],1]]:[[x[1],1],[x[2],0]];
+ return "<p class='mu'>"+(CH.i+1)+" / "+CH.q.length+"</p><h2>"+T(x[0])+"</h2>"+opts.map(function(o,k){var cl="";if(CH.pick>=0){if(o[1])cl=" ok";else if(CH.pick==k)cl=" no"}return "<button class='chip"+cl+"' data-c='"+k+"' data-r='"+o[1]+"'>"+T(o[0])+"</button>"}).join("")+(CH.pick>=0?"<div class='card'><p>"+T(x[3])+"</p><button class='btn' id='cnx'>"+L("Next","आगे")+"</button></div>":"");
+}
+/* ---------- sound ---------- */
+var AC=null,NOTES=[1046.5,880,783.99,659.25,587.33,523.25,392,261.63],NN=["C6","A5","G5","E5","D5","C5","G4","C4"];
+var pat=[],playing=false,tmr=null,stp=0,bpm=150;
+function blank(){pat=NOTES.map(function(){return new Array(16).fill(0)})}
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state=="suspended")AC.resume();return AC}
+function tone(f,d,t,to,v){var a=ctx();if(!a)return;var o=a.createOscillator(),g=a.createGain(),n=a.currentTime;o.type=t||"square";o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(v||.07,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+d)}
+function sfx(n){var T_={coin:function(){tone(988,.08);setTimeout(function(){tone(1319,.35)},80)},jump:function(){tone(250,.25,"square",900)},up:function(){[659,784,1319,1047,1175,1568].forEach(function(f,i){setTimeout(function(){tone(f,.1)},i*90)})},power:function(){[262,330,392,523,659,784,1047].forEach(function(f,i){setTimeout(function(){tone(f,.07)},i*55)})},blip:function(){tone(660,.06,"square",990,.05)},bump:function(){tone(110,.12,"triangle",60,.15)},low:function(){tone(300,.5,"sawtooth",60,.06)}};(T_[n]||T_.blip)()}
+var PRE={mario:{3:[0,1,3,6],5:[5],2:[8],6:[12]},calm:{5:[0,8],3:[4,12],2:[6,14],7:[0,8]},run:{7:[0,4,8,12],5:[2,6,10,14],3:[3,7],2:[11,15]}};
+function loadPre(k){blank();var p=PRE[k];for(var r in p)p[r].forEach(function(s){pat[r][s]=1})}
+function seqTick(){pat.forEach(function(row,r){if(row[stp])tone(NOTES[r],.11,r>=6?"triangle":"square",0,r>=6?.14:.06)});document.querySelectorAll("button.pl").forEach(function(b){b.classList.remove("pl")});document.querySelectorAll("button[data-s='"+stp+"']").forEach(function(b){b.classList.add("pl")});stp=(stp+1)%16}
+function seqToggle(){if(playing){clearInterval(tmr);playing=false}else{ctx();playing=true;stp=0;tmr=setInterval(seqTick,60000/bpm/2)}var b=$("sp");if(b)b.textContent=playing?L("Stop","रोकें"):L("Play","चलाएँ")}
+function beat_(){
+ var g="";pat.forEach(function(row,r){g+="<div style='display:flex'><span class='lab'>"+NN[r]+"</span><div class='grid'>"+row.map(function(v,s){return "<button data-r='"+r+"' data-s='"+s+"' class='"+(v?"on":"")+"'></button>"}).join("")+"</div></div>"});
+ return "<h2>🎵 "+L("Make a beat","धुन बनाएँ")+"</h2><div class='card'><div class='row'>"+[["coin","🪙"],["jump","🦘"],["up","🍄"],["power","⚡"],["bump","🧱"],["low","💥"]].map(function(x){return "<button class='chip' style='min-width:28%' data-fx='"+x[0]+"'>"+x[1]+"</button>"}).join("")+"</div></div><div class='card'>"+g+"<div class='row'><button class='btn' id='sp'>"+(playing?L("Stop","रोकें"):L("Play","चलाएँ"))+"</button><button class='btn g' id='sc2'>"+L("Clear","साफ़ करें")+"</button></div><div class='row' style='margin-top:8px'><button class='chip' data-p='mario'>Mario</button><button class='chip' data-p='calm'>Calm</button><button class='chip' data-p='run'>Run</button></div><input type='range' id='bp' min='80' max='220' value='"+bpm+"'></div>";
+}
+function me_(){
+ var s=Math.max(streak(),S.best),sk=getSk();
+ return "<h2>"+L("My progress","मेरी प्रगति")+"</h2><div class='card' style='text-align:center'><svg viewBox='0 0 100 140' width='120' height='168'>"+figSVG(sk,s>=3,medalFor(s))+"</svg><button class='btn g' id='hed'>✏️ "+L("Edit my hero","अपना हीरो बदलें")+"</button></div>"+
+ "<div class='card'><h3>🏅 "+L("My medals","मेरे मेडल")+"</h3>"+(S.medals.length?"<div class='shelf'>"+S.medals.map(function(m){return "<div><svg width='80' height='112' viewBox='0 0 100 140'>"+figSVG(m.sk||{p:POSES[0],c:COLS[0],acc:0},true,m.n)+"</svg><br>"+m.n+L(" d"," दिन")+"</div>"}).join("")+"</div>":"<p class='mu'>"+L("Your first medal comes with day 1.","पहला मेडल पहले दिन मिलेगा।")+"</p>")+"<p class='mu'>"+L("Best streak: ","सबसे लंबी लकीर: ")+s+" · "+L("Urges beaten: ","जीती हुई तलब: ")+S.urges+"</p></div>"+
+ calCard()+gradCard()+remCard()+nameCard()+"<div class='card'><h3>📸 "+L("My proud photos","मेरी गर्व वाली फ़ोटो")+"</h3><p class='mu'>"+L("Your latest photo shows on Home. Photos stay on your phone.","आख़िरी फ़ोटो Home पर दिखेगी। फ़ोटो आपके फ़ोन में ही रहती हैं।")+"</p>"+(S.selfies.length?"<div class='shelf'>"+S.selfies.map(function(x,i){return "<div><img src='"+x.u+"' alt=''><br>"+L("Day ","दिन ")+x.n+" <a data-del='"+i+"' style='color:var(--co)'>✕</a></div>"}).join("")+"</div>":"")+"<label class='btn g lbl'>"+L("Take a selfie","सेल्फ़ी लें")+"<input type='file' accept='image/*' capture='user' id='sf' style='display:none'></label></div>"+
+ "<div class='card'><h3>"+L("Mood pings","मूड पिंग")+"</h3><p class='mu'>"+L("Vyushti asks how you feel every few hours. Works while the app is open. The Android app runs it in the background.","Vyushti हर कुछ घंटे में पूछता है आप कैसे हैं। ऐप खुला हो तब चलता है। Android ऐप में बैकग्राउंड में चलेगा।")+"</p><button class='btn g' id='nt'>"+(S.notif?L("Turn off","बंद करें"):L("Turn on","चालू करें"))+"</button></div>"+
+ "<div class='card'><h3>"+L("Past tips","पिछली सीख")+"</h3>"+J.slice(0,Math.min(dayNum(),J.length)).map(function(x,i){return "<p><b>"+(i+1)+".</b> "+T(x[0])+"<br><span class='mu'>"+stepTxt(i+1)+"</span></p>"}).join("")+"</div>"+
+ "<div class='card' style='border-style:dashed'><h3>🧪 "+L("Test mode","टेस्ट मोड")+"</h3><p class='mu'>"+L("Day ","दिन ")+dayNum()+"</p><div class='row'>"+[1,5,10,30,90].map(function(n){return "<button class='chip' style='min-width:20%;text-align:center' data-sk='"+n+"'>+"+n+L(" d"," दिन")+"</button>"}).join("")+"</div><button class='btn g' id='miss3'>😱 "+L("Pretend 3 days missed","3 दिन छूटे मान लें")+"</button></div>"+
+ "<div class='card warn'><h3>"+L("Get help","मदद लें")+"</h3><p class='mu'>India: Tele-MANAS 14416 (24×7) · US: 1-800-662-4357</p></div>"+
+ "<button class='btn d' id='rs'>"+L("Erase everything","सब कुछ मिटाएँ")+"</button>";
+}
+/* ---------- hero editor ---------- */
+function hero_(){
+ var sk=getSk();
+ return "<h2>✏️ "+L("My hero","मेरा हीरो")+"</h2><p class='mu'>"+L("Drag the green dots to move the head, arms and legs.","हरे बिंदुओं को खींचकर सिर, हाथ और पैर हिलाएँ।")+"</p><svg id='eds' viewBox='0 0 100 140' style='width:100%;max-height:52vh;background:var(--sf);border-radius:22px;touch-action:none'><g id='edg'></g></svg>"+
+ "<div class='pw'>"+["💪","🙌","🕺","🦘"].map(function(e,i){return "<button data-pp='"+i+"'>"+e+"</button>"}).join("")+"</div>"+
+ "<div class='sw'>"+COLS.map(function(c,i){return "<button data-sw='"+i+"' style='background:"+c+"' class='"+(sk.c==c?"on":"")+"'></button>"}).join("")+"</div>"+
+ "<div class='row'>"+["No hat|बिना टोपी","Cap|टोपी","Crown|ताज"].map(function(a,i){return "<button class='chip' style='min-width:28%;"+(sk.acc==i?"border-color:var(--ho)":"")+"' data-ac='"+i+"'>"+T(a)+"</button>"}).join("")+"</div>"+
+ "<button class='btn' id='hdone'>"+L("Done","हो गया")+"</button>";
+}
+var DRAG=null;
+function drawEd(){var g=$("edg");if(!g)return;var sk=getSk(),h="";for(var i=0;i<11;i++)h+="<circle data-k='"+i+"' cx='"+sk.p[2*i]+"' cy='"+sk.p[2*i+1]+"' r='5.5' fill='#8be0c3' fill-opacity='.85' stroke='#fff' stroke-width='1'/>";g.innerHTML=figSVG(sk,false)+h}
+function bindEd(){
+ var sv=$("eds");if(!sv)return;drawEd();
+ sv.onpointerdown=function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-k");if(k===null||k===undefined)return;DRAG=+k;sv.setPointerCapture(e.pointerId);e.preventDefault()};
+ sv.onpointermove=function(e){if(DRAG===null)return;var pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var q=pt.matrixTransform(sv.getScreenCTM().inverse()),sk=getSk();sk.p[2*DRAG]=Math.max(4,Math.min(96,Math.round(q.x)));sk.p[2*DRAG+1]=Math.max(4,Math.min(136,Math.round(q.y)));drawEd()};
+ sv.onpointerup=sv.onpointercancel=function(){if(DRAG!==null){DRAG=null;save()}};
+}
+/* ---------- 10-minute activities ---------- */
+var GG=[];
+function gclr(){GG.forEach(clearInterval);GG=[]}
+function clr(){GI.forEach(clearInterval);GI=[];gclr()}
+function gTimed(b,done,ic,secs,mk){
+ var sc=0,t=secs;b.innerHTML="<h3>"+ic+" <span id='sc'>0</span> · <span id='gt'>"+t+"</span>s</h3><div class='arena' id='ar'></div>";var a=$("ar");
+ var hit=function(snd){sc++;$("sc").textContent=sc;sfx(snd||"coin")};mk(a,hit);
+ GG.push(setInterval(function(){t--;if($("gt"))$("gt").textContent=t;if(t<=0){gclr();if($("ar")){a.innerHTML="<p style='text-align:center;padding-top:80px'>"+L("Score ","स्कोर ")+sc+" 🎉</p>";sfx("up")}done()}},1000));
+}
+function gStar(b,done){gTimed(b,done,"⭐",20,function(a,hit){var s=document.createElement("button");s.className="tap";s.textContent="⭐";a.appendChild(s);var mv=function(){s.style.left=Math.random()*(a.clientWidth-60)+"px";s.style.top=Math.random()*(a.clientHeight-60)+"px"};mv();s.onclick=function(){hit();mv()};GG.push(setInterval(mv,1300))})}
+function gBub(b,done){gTimed(b,done,"🫧",30,function(a,hit){GG.push(setInterval(function(){var x=document.createElement("button");x.className="bub";x.style.left=Math.random()*(a.clientWidth-52)+"px";x.onclick=function(){hit("blip");x.remove()};a.appendChild(x);setTimeout(function(){x.remove()},4000)},450))})}
+function gWhack(b,done){gTimed(b,done,"🐹",25,function(a,hit){a.style.height="auto";a.innerHTML="<div class='num' id='wh'>"+[0,1,2,3,4,5,6,7,8].map(function(i){return "<button data-w='"+i+"'>🕳️</button>"}).join("")+"</div>";var cur=-1,bs=a.querySelectorAll("button");bs.forEach(function(x,i){x.onclick=function(){if(i==cur){hit();x.textContent="🕳️";cur=-1}else sfx("bump")}});GG.push(setInterval(function(){bs.forEach(function(x){x.textContent="🕳️"});cur=Math.floor(Math.random()*9);bs[cur].textContent="🐹"},800))})}
+function gMem(b,done){
+ var e=["🌅","🌿","🎧","⭐","🔥","🌊"],c=e.concat(e).sort(function(){return Math.random()-.5}),op=[],f=0;
+ b.innerHTML="<h3>🧠 "+L("Find the pairs","जोड़ियाँ ढूँढें")+"</h3><div class='mem'>"+c.map(function(x,i){return "<button data-i='"+i+"'>❓</button>"}).join("")+"</div>";
+ b.querySelectorAll(".mem button").forEach(function(btn){btn.onclick=function(){var i=+btn.dataset.i;if(op.length>1||btn.disabled)return;btn.textContent=c[i];op.push(btn);sfx("blip");if(op.length==2){if(c[op[0].dataset.i]==c[op[1].dataset.i]){op[0].disabled=op[1].disabled=true;op=[];f++;sfx("coin");if(f==6){sfx("up");done()}}else setTimeout(function(){op.forEach(function(x){x.textContent="❓"});op=[]},700)}}});
+}
+function gNum(b,done){
+ var n=[1,2,3,4,5,6,7,8,9].sort(function(){return Math.random()-.5}),nx=1,st=Date.now();
+ b.innerHTML="<h3>🔢 "+L("Tap 1 to 9 in order","1 से 9 क्रम में दबाएँ")+"</h3><div class='num'>"+n.map(function(x){return "<button>"+x+"</button>"}).join("")+"</div><p class='mu' id='nl'></p>";
+ b.querySelectorAll(".num button").forEach(function(btn){btn.onclick=function(){if(+btn.textContent==nx){btn.style.opacity=.2;nx++;sfx("blip");if(nx>9){$("nl").textContent=((Date.now()-st)/1000).toFixed(1)+"s 🎉";sfx("up");done()}}else sfx("bump")}});
+}
+function gSim(b,done){
+ var pd=[["#ff6f61",262],["#ffd08a",330],["#8be0c3",392],["#8fa8ff",523]],seq=[],inp=0,lock=true;
+ b.innerHTML="<h3>🎹 "+L("Copy the pattern","पैटर्न दोहराएँ")+"</h3><p class='mu' id='sl'></p><div class='sim'>"+pd.map(function(p,i){return "<button data-i='"+i+"' style='background:"+p[0]+"'></button>"}).join("")+"</div>";
+ var bs=b.querySelectorAll(".sim button");
+ function lit(i){if(!b.isConnected)return;bs[i].style.opacity=1;tone(pd[i][1],.3,"sine",0,.15);setTimeout(function(){bs[i].style.opacity=.55},300)}
+ function next(){if(!b.isConnected)return;seq.push(Math.floor(Math.random()*4));$("sl").textContent=L("Round ","राउंड ")+seq.length;lock=true;seq.forEach(function(s,k){setTimeout(function(){lit(s)},k*600+300)});setTimeout(function(){lock=false;inp=0},seq.length*600+300)}
+ bs.forEach(function(x,i){x.onclick=function(){if(lock)return;lit(i);if(i!=seq[inp]){sfx("bump");lock=true;$("sl").textContent=L("Reached round ","पहुँचे राउंड ")+seq.length+" 🎉";setTimeout(done,1200);return}inp++;if(inp==seq.length){lock=true;sfx("coin");setTimeout(next,800)}}});
+ next();
+}
+/* ---------- in-app confirm (browser confirm() is blocked in some views) ---------- */
+function ask(t,yes){var d=document.createElement("div");d.className="md";d.innerHTML="<div><p style='font-size:19px;font-weight:600'>"+t+"</p><div class='row'><button class='btn g' id='an'>"+L("Cancel","रद्द करें")+"</button><button class='btn' id='ay'>"+L("Yes","हाँ")+"</button></div></div>";document.body.appendChild(d);d.querySelector("#an").onclick=function(){d.remove()};d.querySelector("#ay").onclick=function(){d.remove();yes()}}
+/* ---------- chibi + calendar ---------- */
+function chibi(m,sz){
+ var e="",mo="",ex="";
+ if(m=="cheer"){e="<text x='38' y='60' font-size='18' text-anchor='middle' fill='#ffb000'>★</text><text x='62' y='60' font-size='18' text-anchor='middle' fill='#ffb000'>★</text>";mo="<path d='M38 68 Q50 84 62 68 Z' fill='#c4455a'/>";ex="<path d='M14 76 L6 46 M86 76 L94 46' stroke='#ffe0c2' stroke-width='7' stroke-linecap='round'/>"}
+ else if(m=="happy"){e="<path d='M30 56 Q37 46 44 56 M56 56 Q63 46 70 56' stroke='#2a1a40' stroke-width='3.5' fill='none' stroke-linecap='round'/>";mo="<path d='M40 68 Q50 78 60 68' stroke='#c4455a' stroke-width='3.5' fill='none' stroke-linecap='round'/>"}
+ else if(m=="shock"){e="<circle cx='37' cy='55' r='9' fill='#fff'/><circle cx='63' cy='55' r='9' fill='#fff'/><circle cx='37' cy='56' r='3' fill='#2a1a40'/><circle cx='63' cy='56' r='3' fill='#2a1a40'/>";mo="<ellipse cx='50' cy='74' rx='6' ry='8' fill='#8a2f45'/>";ex="<path d='M82 38 Q88 48 82 52 Q76 48 82 38Z' fill='#7fc8ff'/><text x='10' y='30' font-size='16' fill='#ff6f61' font-weight='700'>!!</text>"}
+ else{e="<circle cx='37' cy='56' r='3.5' fill='#2a1a40'/><circle cx='63' cy='56' r='3.5' fill='#2a1a40'/><path d='M30 46 L44 50 M70 46 L56 50' stroke='#2a1a40' stroke-width='3' stroke-linecap='round'/>";mo="<path d='M42 74 Q50 66 58 74' stroke='#c4455a' stroke-width='3.5' fill='none' stroke-linecap='round'/>";ex="<path d='M37 62 Q35 70 38 72 Q41 70 37 62Z' fill='#7fc8ff'/>"}
+ return "<svg viewBox='0 0 100 100' width='"+sz+"' height='"+sz+"' style='flex:none'>"+ex+"<circle cx='50' cy='54' r='34' fill='#ffe0c2'/><path d='M16 50 Q18 14 50 16 Q82 14 84 50 Q70 30 50 32 Q30 30 16 50Z' fill='#3a2a5e'/><circle cx='28' cy='66' r='5' fill='#ff9aa8' opacity='.6'/><circle cx='72' cy='66' r='5' fill='#ff9aa8' opacity='.6'/>"+e+mo+"</svg>";
+}
+var CBM={cheer:["Oh yes! You are doing it! {n} days!|हाँ! आप कर रहे हैं! {n} दिन!","{n} days! I’m jumping up and down!|{n} दिन! मैं खुशी से उछल रहा हूँ!","You’re a star! {n} days clean!|आप सितारे हैं! {n} दिन साफ़!","Look at you go! {n} days!|देखो आप कहाँ पहुँचे! {n} दिन!","Wow wow wow! {n} days strong!|वाह वाह वाह! {n} दिन मज़बूत!"],
+happy:["Nice! Keep going. {n} days now.|बढ़िया! चलते रहिए। अब {n} दिन।","I’m proud of you!|मुझे आप पर गर्व है!","Every day counts. See the green?|हर दिन गिनती में है। हरा रंग देखिए?","You are doing great, friend.|आप बहुत अच्छा कर रहे हैं, दोस्त।","One more green box tonight!|आज रात एक और हरा डिब्बा!"],
+shock:["Oh my god! {m} days are not done!|हे भगवान! {m} दिन अधूरे हैं!","Whoa! So many red days…|अरे! इतने सारे लाल दिन…","Hey, where did you go? {m} days missed.|अरे, कहाँ चले गए? {m} दिन छूटे।","Oh no… {m} red days. Let’s fix it today.|अरे नहीं… {m} लाल दिन। आज ठीक करते हैं।","Psst! The red days are waiting for you.|ऐ! लाल दिन आपका इंतज़ार कर रहे हैं।"],
+sad:["Aww, a red day. It’s okay. Start today.|ओह, एक लाल दिन। कोई बात नहीं। आज शुरू करें।","I missed you. Come back today!|मुझे आपकी याद आई। आज वापस आइए!","One red day is small. One green day fixes it.|एक लाल दिन छोटा है। एक हरा दिन उसे ठीक कर देता है।","Don’t worry. Tap today and be green again.|चिंता मत कीजिए। आज दबाइए और फिर हरे हो जाइए।"]};
+function calCard(){
+ var td=new Date(today()),st=new Date(S.start),cells="",miss=0,s=streak(),cl={};S.clean.forEach(function(k){cl[k]=1});
+ for(var i=41;i>=0;i--){var d=new Date(td);d.setDate(d.getDate()-i);var k=iso(d),cs="";
+  if(d<st)cs="background:transparent;color:var(--mu);opacity:.35";else if(cl[k])cs="background:var(--mi);color:#082a21";else if(i==0)cs="border:2px solid var(--ho)";else{cs="background:#7a2f3c";if(i<=7)miss++}
+  cells+="<button class='cd' style='"+cs+"' data-cal='"+k+"'>"+d.getDate()+"</button>"}
+ var m=s>0&&s%5==0?"cheer":miss>=3?"shock":miss>=1?"sad":"happy",ms=CBM[m],msg=T(ms[(td.getDate()+s)%ms.length]).replace("{n}",s).replace("{m}",miss);
+ return "<div class='card'><h3>📅 "+L("My calendar","मेरा कैलेंडर")+"</h3><div class='cal'>"+cells+"</div><p class='mu'>"+L("Green = clean. Red = not marked (tap to fix).","हरा = साफ़। लाल = चिह्नित नहीं (ठीक करने के लिए दबाएँ)।")+"</p><div style='display:flex;gap:12px;align-items:center'>"+chibi(m,86)+"<p style='margin:0;font-weight:600'>"+msg+"</p></div></div>";
+}
+function gradCard(){if(streak()<90)return "";return "<div class='card' style='border-color:var(--ho)'><div style='font-size:40px'>🎓</div><h3>"+L("You did it. You are free.","आपने कर दिखाया। आप आज़ाद हैं।")+"</h3><p>"+L("You left it behind. You don’t need this app anymore. When you feel ready, you can uninstall Vyushti and live your life. If it ever feels shaky, call someone you trust, or Tele-MANAS 14416.","आपने इसे पीछे छोड़ दिया। अब आपको इस ऐप की ज़रूरत नहीं। जब आप तैयार हों, व्युष्टि को अनइंस्टॉल करके अपनी ज़िंदगी जिएँ। कभी डगमगाए तो किसी भरोसेमंद को या Tele-MANAS 14416 को फ़ोन करें।")+"</p><button class='btn' id='cert'>🎓 "+L("View my certificate","मेरा प्रमाणपत्र देखें")+"</button></div>"}
+/* ---------- more games ---------- */
+function mkCv(b,ic,ctl){b.innerHTML="<h3>"+ic+" <span id='sc'>0</span></h3><canvas id='cv' width='300' height='380' style='width:100%;max-width:340px;display:block;margin:auto;border-radius:16px;background:#0b0f2e;touch-action:none'></canvas><div class='row' id='ct' style='margin-top:6px'>"+(ctl||"")+"</div>";return $("cv").getContext("2d")}
+function hold(id,o,k){var e=$(id);if(!e)return;e.onpointerdown=function(ev){o[k]=1;ev.preventDefault()};e.onpointerup=e.onpointerleave=e.onpointercancel=function(){o[k]=0}}
+function em(c,ch,x,y,s,a){c.save();c.translate(x,y);if(a)c.rotate(a);c.font=s+"px serif";c.textAlign="center";c.textBaseline="middle";c.fillText(ch,0,0);c.restore()}
+function over(done,sc){gclr();sfx("bump");var c=$("cv");if(c){var x=c.getContext("2d");x.fillStyle="rgba(0,0,0,.6)";x.fillRect(0,0,300,380);x.fillStyle="#fff";x.font="bold 24px sans-serif";x.textAlign="center";x.fillText(L("Score ","स्कोर ")+sc,150,190)}done()}
+function gRun(b,done){
+ var c=mkCv(b,"🏃","<button class='chip' id='bl'>◀</button><button class='chip' id='br2'>▶</button>"),ln=1,x=150,ob=[],co=[],sc=0,t=0,sp=4,sx=0,cv=$("cv");
+ $("bl").onclick=function(){ln=Math.max(0,ln-1)};$("br2").onclick=function(){ln=Math.min(2,ln+1)};
+ cv.onpointerdown=function(e){sx=e.clientX};cv.onpointerup=function(e){var d=e.clientX-sx;if(d>25)ln=Math.min(2,ln+1);else if(d<-25)ln=Math.max(0,ln-1)};
+ GG.push(setInterval(function(){
+  t++;sp=4+t/400;x+=(ln*100+50-x)*.3;
+  if(t%Math.max(16,Math.floor(55-sp*3))==0)ob.push({l:Math.floor(Math.random()*3),y:-30});
+  if(t%35==0)co.push({l:Math.floor(Math.random()*3),y:-20});
+  c.fillStyle="#0b0f2e";c.fillRect(0,0,300,380);c.strokeStyle="#363e86";c.setLineDash([14,14]);c.lineDashOffset=-t*sp;[100,200].forEach(function(lx){c.beginPath();c.moveTo(lx,0);c.lineTo(lx,380);c.stroke()});c.setLineDash([]);
+  var dead=false;
+  ob.forEach(function(o){o.y+=sp;em(c,"🚧",o.l*100+50,o.y,34);if(o.y>310&&o.y<370&&Math.abs(o.l*100+50-x)<34)dead=true});
+  co.forEach(function(k){k.y+=sp;if(!k.g){em(c,"🪙",k.l*100+50,k.y,26);if(k.y>310&&k.y<370&&Math.abs(k.l*100+50-x)<34){k.g=1;sc++;$("sc").textContent=sc;sfx("coin")}}});
+  ob=ob.filter(function(o){return o.y<420});co=co.filter(function(k){return k.y<420});
+  em(c,"🏃",x,340,38);if(dead)over(done,sc);
+ },33));
+}
+function gHill(b,done){
+ var c=mkCv(b,"🚙","<button class='chip' id='gas' style='font-size:20px'>⛽ "+L("Hold to go","दबाकर चलाएँ")+"</button>"),o={g:0},x=0,v=0,fuel=100,sc=0,cans=[],ty=function(X){return 250+Math.sin(X/70)*(30+X/150)+Math.sin(X/23)*8};
+ hold("gas",o,"g");for(var i=1;i<80;i++)cans.push({x:i*420+Math.floor(Math.random()*200),on:1});
+ GG.push(setInterval(function(){
+  var sl=(ty(x+3)-ty(x-3))/6;
+  v+=(o.g&&fuel>0?.13:-.03)+sl*.12;v=Math.max(0,Math.min(7,v));if(o.g&&fuel>0)fuel-=.07;x+=v;
+  cans.forEach(function(k){if(k.on&&Math.abs(k.x-x-60)<18){k.on=0;fuel=Math.min(100,fuel+35);sfx("coin")}});
+  var d=Math.floor(x/10);if(d!=sc){sc=d;$("sc").textContent=sc+"m"}
+  c.fillStyle="#2e2b6b";c.fillRect(0,0,300,380);c.fillStyle="#1b5e4a";c.beginPath();c.moveTo(0,380);for(var X=0;X<=300;X+=5)c.lineTo(X,ty(x+X-60));c.lineTo(300,380);c.fill();
+  cans.forEach(function(k){if(k.on&&k.x-x>-60&&k.x-x<260)em(c,"⛽",k.x-x+60,ty(k.x)-18,24)});
+  em(c,"🚙",60,ty(x)-14,34,Math.atan(sl));
+  c.fillStyle="#fff";c.fillRect(10,10,100,8);c.fillStyle=fuel>25?"#8be0c3":"#ff6f61";c.fillRect(10,10,Math.max(0,fuel),8);
+  if(fuel<=0&&v<=.05)over(done,sc+"m");
+ },33));
+}
+function gBike(b,done){
+ var c=mkCv(b,"🏍️","<button class='chip' id='bl'>◀</button><button class='chip' id='br2'>▶</button>"),o={l:0,r:0},x=150,cars=[],t=0,sc=0;hold("bl",o,"l");hold("br2",o,"r");
+ GG.push(setInterval(function(){
+  t++;var sp=4+t/300;x+=(o.r-o.l)*5;x=Math.max(30,Math.min(270,x));
+  if(t%Math.max(14,Math.floor(50-sp*3))==0)cars.push({x:40+Math.random()*220,y:-30,e:["🚗","🚕","🚙","🚌"][Math.floor(Math.random()*4)]});
+  c.fillStyle="#3b3f66";c.fillRect(0,0,300,380);c.fillStyle="#fff";for(var y=-80+(t*sp)%80;y<380;y+=80)c.fillRect(148,y,4,40);
+  var dead=false;cars.forEach(function(k){k.y+=sp*.8;em(c,k.e,k.x,k.y,32);if(k.y>310&&k.y<375&&Math.abs(k.x-x)<28)dead=true});
+  cars=cars.filter(function(k){return k.y<420});if(t%10==0){sc++;$("sc").textContent=sc}
+  em(c,"🏍️",x,340,36);if(dead)over(done,sc);
+ },33));
+}
+function gBird(b,done){
+ var c=mkCv(b,"🐦",""),cv=$("cv"),SX=55,SY=290,bx=SX,by=SY,vx=0,vy=0,st=0,birds=5,blocks=[],pigs=[],drag=0;
+ [170,215,260].forEach(function(X){var n=1+Math.floor(Math.random()*3);for(var i=0;i<n;i++)blocks.push({x:X-18,y:350-(i+1)*34,w:36,h:34});pigs.push({x:X,y:350-n*34-14,a:1})});
+ function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*380/r.height]}
+ cv.onpointerdown=function(e){if(st)return;var p=pos(e);if(Math.hypot(p[0]-bx,p[1]-by)<50)drag=1};
+ cv.onpointermove=function(e){if(!drag)return;var p=pos(e),dx=p[0]-SX,dy=p[1]-SY,d=Math.hypot(dx,dy);if(d>60){dx*=60/d;dy*=60/d}bx=SX+dx;by=SY+dy};
+ cv.onpointerup=function(){if(!drag)return;drag=0;vx=(SX-bx)*.25;vy=(SY-by)*.25;st=1;sfx("jump")};
+ function next(){birds--;st=0;bx=SX;by=SY;if(!pigs.some(function(p){return p.a})){gclr();sfx("up");$("sc").textContent=L("Won!","जीते!");done()}else if(birds<=0){gclr();done()}}
+ GG.push(setInterval(function(){
+  if(st){vy+=.28;bx+=vx;by+=vy;pigs.forEach(function(p){if(p.a&&Math.hypot(p.x-bx,p.y-by)<24){p.a=0;sfx("coin")}});
+   if(bx>310||by>352||blocks.some(function(k){return bx>k.x-8&&bx<k.x+k.w+8&&by>k.y-8&&by<k.y+k.h+8}))next()}
+  if($("sc")&&birds>0)$("sc").textContent=birds+" 🐦";
+  c.fillStyle="#2e2b6b";c.fillRect(0,0,300,380);c.fillStyle="#1b5e4a";c.fillRect(0,350,300,30);c.strokeStyle="#c98a1f";c.lineWidth=5;c.beginPath();c.moveTo(SX,350);c.lineTo(SX,SY+10);c.stroke();
+  blocks.forEach(function(k){c.fillStyle="#9aa0c8";c.fillRect(k.x,k.y,k.w-2,k.h-2)});pigs.forEach(function(p){if(p.a)em(c,"🐷",p.x,p.y,28)});
+  if(!st&&drag){c.strokeStyle="#ffd08a";c.lineWidth=2;c.beginPath();c.moveTo(SX,SY);c.lineTo(bx,by);c.stroke()}
+  em(c,"🐦",bx,by,26);
+ },33));
+}
+function gFlap(b,done){
+ var c=mkCv(b,"🐤","<button class='btn g' id='fl' style='margin:0'>⬆️ "+L("Flap","उड़ें")+"</button>"),y=190,v=0,ps=[],t=0,sc=0,cv=$("cv");
+ function fl(){v=-5.2;sfx("blip")}$("fl").onpointerdown=fl;cv.onpointerdown=fl;
+ GG.push(setInterval(function(){
+  t++;v+=.32;y+=v;if(t%80==1)ps.push({x:310,g:100+Math.random()*180,p:0});
+  c.fillStyle="#2e2b6b";c.fillRect(0,0,300,380);var dead=y<10||y>370;
+  ps.forEach(function(p){p.x-=2.4;c.fillStyle="#1b8a5e";c.fillRect(p.x,0,40,p.g-65);c.fillRect(p.x,p.g+65,40,380);if(p.x<82&&p.x>18&&(y<p.g-55||y>p.g+55))dead=true;if(!p.p&&p.x<30){p.p=1;sc++;$("sc").textContent=sc;sfx("coin")}});
+  ps=ps.filter(function(p){return p.x>-50});em(c,"🐤",70,y,30);if(dead)over(done,sc);
+ },33));
+}
+function gSnake(b,done){
+ var c=mkCv(b,"🐍","<button class='chip' data-d='0'>⬅️</button><button class='chip' data-d='1'>⬆️</button><button class='chip' data-d='2'>⬇️</button><button class='chip' data-d='3'>➡️</button>"),cv=$("cv"),G_=15,s=[[7,7],[6,7],[5,7]],d=[1,0],nd=d,f=[10,7],sc=0,sx=0,sy=0,D=[[-1,0],[0,-1],[0,1],[1,0]];
+ function setd(n){if(n[0]!=-d[0]||n[1]!=-d[1])nd=n}
+ b.querySelectorAll("[data-d]").forEach(function(e){e.onclick=function(){setd(D[+e.dataset.d])}});
+ cv.onpointerdown=function(e){sx=e.clientX;sy=e.clientY};cv.onpointerup=function(e){var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)<10&&Math.abs(dy)<10)return;setd(Math.abs(dx)>Math.abs(dy)?[dx>0?1:-1,0]:[0,dy>0?1:-1])};
+ GG.push(setInterval(function(){
+  d=nd;var h=[s[0][0]+d[0],s[0][1]+d[1]];
+  if(h[0]<0||h[1]<0||h[0]>=G_||h[1]>=G_||s.some(function(p){return p[0]==h[0]&&p[1]==h[1]})){over(done,sc);return}
+  s.unshift(h);if(h[0]==f[0]&&h[1]==f[1]){sc++;$("sc").textContent=sc;sfx("coin");f=[Math.floor(Math.random()*G_),Math.floor(Math.random()*G_)]}else s.pop();
+  c.fillStyle="#0b0f2e";c.fillRect(0,0,300,380);c.fillStyle="#171d4a";c.fillRect(0,40,300,300);
+  s.forEach(function(p,i){c.fillStyle=i?"#8be0c3":"#ffd08a";c.fillRect(p[0]*20+1,p[1]*20+41,18,18)});em(c,"🍎",f[0]*20+10,f[1]*20+50,18);
+ },140));
+}
+function gCandy(b,done){
+ var N=6,E=["🍓","🍋","🍇","🍏","🍊","🫐"],g=[],sel=-1,mv=20,sc=0,lock=false;
+ function rnd(){return Math.floor(Math.random()*6)}
+ function find(){var m={};for(var r=0;r<N;r++)for(var c=0;c<N;c++){var v=g[r*N+c];if(c<N-2&&g[r*N+c+1]==v&&g[r*N+c+2]==v)m[r*N+c]=m[r*N+c+1]=m[r*N+c+2]=1;if(r<N-2&&g[(r+1)*N+c]==v&&g[(r+2)*N+c]==v)m[r*N+c]=m[(r+1)*N+c]=m[(r+2)*N+c]=1}return Object.keys(m).map(Number)}
+ function res(first){var m=find();if(!m.length)return false;m.forEach(function(i){g[i]=-1});if(!first){sc+=m.length*10;sfx("coin")}for(var c=0;c<N;c++){var col=[];for(var r=N-1;r>=0;r--)if(g[r*N+c]>=0)col.push(g[r*N+c]);while(col.length<N)col.push(rnd());for(var r=0;r<N;r++)g[(N-1-r)*N+c]=col[r]}return true}
+ for(var i=0;i<N*N;i++)g.push(rnd());while(res(true));
+ function draw(){b.innerHTML="<h3>🍬 "+sc+" · "+L("Moves ","चालें ")+mv+"</h3><p class='mu'>"+L("Tap two neighbours to swap. Match 3 or more.","दो पास वाले दबाकर बदलें। 3 या ज़्यादा मिलाएँ।")+"</p><div class='cg'>"+g.map(function(v,i){return "<button data-i='"+i+"' class='"+(i==sel?"s":"")+"'>"+E[v]+"</button>"}).join("")+"</div>";b.querySelectorAll(".cg button").forEach(function(e){e.onclick=function(){tap(+e.dataset.i)}})}
+ function tap(i){if(lock)return;if(sel<0){sel=i;sfx("blip");draw();return}
+  var a=sel,ok=(Math.abs(a-i)==1&&Math.floor(a/N)==Math.floor(i/N))||Math.abs(a-i)==N;sel=-1;if(!ok){sel=i;draw();return}
+  var t=g[a];g[a]=g[i];g[i]=t;if(!find().length){t=g[a];g[a]=g[i];g[i]=t;sfx("bump");draw();return}
+  mv--;while(res(false));draw();if(mv<=0){lock=true;sfx("up");b.insertAdjacentHTML("beforeend","<p><b>"+L("Final score ","अंतिम स्कोर ")+sc+" 🎉</b></p>");done()}}
+ draw();
+}
+/* ---------- big content packs (plain text, tiny size) ---------- */
+var GT=[
+["🧹","Clean up|सफ़ाई","Clean {x} until it shines. Take your time.|{x} को चमकने तक साफ़ करें। जल्दी मत कीजिए।",["your desk|अपनी मेज़","your shoes|अपने जूते","one shelf|एक शेल्फ़","the mirror|आईने","the kitchen counter|रसोई के काउंटर","your bag|अपने बैग","one window|एक खिड़की","the floor of one room|एक कमरे के फर्श","your wallet|अपने बटुए","one fridge shelf|फ्रिज की एक शेल्फ़","your phone screen|अपने फ़ोन की स्क्रीन","the bathroom sink|बाथरूम के सिंक"]],
+["💪","Move|कसरत","Do {x} for 10 minutes. Rest when you need.|{x} 10 मिनट करें। ज़रूरत हो तो आराम करें।",["jumping jacks|जंपिंग जैक","squats|स्क्वाट","brisk walking|तेज़ चाल से चलना","stretching|स्ट्रेचिंग","shadow boxing|शैडो बॉक्सिंग","climbing stairs|सीढ़ियाँ चढ़ना-उतरना","dancing|नाचना","skipping rope|रस्सी कूदना","easy yoga|आसान योग","lunges|लंजेस","planks|प्लैंक","cycling|साइकिल चलाना"]],
+["✍️","Write|लिखें","Write 5 lines about {x}.|{x} के बारे में 5 पंक्तियाँ लिखें।",["a happy memory|एक खुशनुमा याद","what you want next year|अगले साल आप क्या चाहते हैं","someone you love|जिसे आप प्यार करते हैं","your best day|आपके सबसे अच्छे दिन","what you are good at|आप किसमें अच्छे हैं","a place you want to visit|उस जगह जहाँ जाना चाहते हैं","how you will feel in 30 days|30 दिन बाद आप कैसा महसूस करेंगे","something you are thankful for|जिस चीज़ के लिए आप आभारी हैं"]],
+["🎨","Draw|बनाएँ","Draw {x}. It doesn’t have to be good.|{x} बनाएँ। अच्छा होना ज़रूरी नहीं।",["your home|अपना घर","a tree|एक पेड़","your favorite animal|अपना पसंदीदा जानवर","a mountain|एक पहाड़","your face|अपना चेहरा","the sun|सूरज","a boat|एक नाव","your dream house|अपने सपनों का घर"]],
+["💬","Reach out|संदेश भेजें","Message {x} and ask how they are.|{x} को संदेश भेजकर हालचाल पूछें।",["an old friend|किसी पुराने दोस्त","your brother or sister|अपने भाई या बहन","your mother|अपनी माँ","your father|अपने पिताजी","a cousin|किसी कज़िन","a teacher you liked|पसंदीदा टीचर","a neighbour|किसी पड़ोसी","someone you miss|जिसकी आपको याद आती है"]],
+["🍽️","Cook|खाना","Make {x} and eat it slowly.|{x} बनाएँ और धीरे-धीरे खाएँ।",["a fruit salad|फलों का सलाद","hot tea|गरम चाय","a sandwich|सैंडविच","a glass of lassi|एक गिलास लस्सी","some poha|थोड़ा पोहा","khichdi|खिचड़ी","a banana shake|बनाना शेक","boiled eggs|उबले अंडे","roasted peanuts|भुनी मूँगफली","a cup of soup|एक कप सूप"]],
+["🧠","Learn|सीखें","Learn {x}. Practise for 10 minutes.|{x} सीखें। 10 मिनट अभ्यास करें।",["a card trick|ताश की एक चाल","5 words in a new language|नई भाषा के 5 शब्द","a tongue twister|एक ज़बान-तोड़ने वाला वाक्य","a paper craft|कागज़ की एक कलाकृति","a joke to tell a friend|दोस्त को सुनाने के लिए एक चुटकुला","a new dance step|नाच का एक नया कदम","an easy yoga pose|योग का एक आसन","a simple magic trick|एक आसान जादू"]],
+["🚶","Walk|सैर","Walk to {x} and back.|{x} तक जाकर वापस आएँ।",["the nearest park|सबसे पास के पार्क","the end of your street|अपनी गली के आखिरी छोर","a tea stall|चाय की दुकान","a place of worship|किसी पूजा-स्थल","a tree you like|अपने पसंदीदा पेड़","a shop to buy fruit|फल खरीदने किसी दुकान"]],
+["🗂️","Sort|छाँटें","Sort {x} into three piles: keep, give away, throw.|{x} को तीन ढेर में बाँटें: रखें, दान करें, फेंकें।",["your clothes|अपने कपड़े","old papers|पुराने कागज़","phone photos|फ़ोन की फ़ोटो","your books|अपनी किताबें","one drawer|एक दराज़","the charger box|चार्जर के डिब्बे"]],
+["🧩","Mind game|दिमागी खेल","{x}. Take your time.|{x}। जल्दबाज़ी न करें।",["Name one animal for each letter A to Z|A से Z तक हर अक्षर से एक जानवर बताएँ","Count backwards from 200 by 6|200 से 6-6 उल्टा गिनें","Name 20 foods|20 खाने की चीज़ें बताएँ","Name 15 cities|15 शहरों के नाम बताएँ","Say your name backwards 10 times|अपना नाम उल्टा 10 बार बोलें","Remember everything you ate this week|इस हफ़्ते जो खाया सब याद करें","Name 10 songs you love|10 पसंदीदा गाने बताएँ","Name 10 movies you liked|10 पसंदीदा फ़िल्में बताएँ"]],
+["🪞","Self-care|अपना ख्याल","Look after yourself now: {x}.|अब अपना ख्याल रखें: {x}।",["trim your nails|नाखून काटें","comb and style your hair|बाल सँवारें","put on oil or lotion|तेल या लोशन लगाएँ","wash your face with cool water|ठंडे पानी से मुँह धोएँ","iron one shirt|एक कमीज़ प्रेस करें","polish your shoes|जूते पॉलिश करें","tidy up your beard or shave|दाढ़ी सँवारें या शेव करें","take a warm shower|गुनगुने पानी से नहाएँ"]]];
+function genTasks(){var r=[];GT.forEach(function(g,gi){var t=g[2].split("|");g[3].forEach(function(x,xi){var p=x.split("|");r.push({k:"g"+gi+"_"+xi,i:g[0],t:g[1],d:t[0].replace("{x}",p[0])+"|"+t[1].replace("{x}",p[1])})})});return r}
+var SITS=["0 It’s the exact time you usually use.|यह ठीक वही समय है जब आप आमतौर पर लेते हैं।","0 You just thought: “one won’t hurt”.|आपने अभी सोचा: “एक से क्या होगा”।","0 The urge hits out of nowhere.|तलब अचानक आ गई।","0 You woke up with a craving.|आप तलब के साथ उठे।","0 You walk past the place you used.|आप उस जगह के पास से गुज़र रहे हैं जहाँ लेते थे।","0 Your hands feel empty and restless.|हाथ खाली और बेचैन लग रहे हैं।","0 You smell something that reminds you.|कोई गंध आई जो पुरानी याद दिलाती है।","0 The urge says: “Nobody will know.”|तलब कहती है: “किसी को पता नहीं चलेगा।”","0 You think you deserve a break from quitting.|आपको लगता है छोड़ने से छुट्टी मिलनी चाहिए।","0 You are 3 days clean and it feels very hard.|3 दिन हो गए और बहुत मुश्किल लग रहा है।",
+"1 You got bad news today.|आज बुरी खबर मिली।","1 You are stuck in traffic and furious.|आप ट्रैफ़िक में फँसे हैं और बहुत गुस्से में हैं।","1 Someone shouted at you.|किसी ने आप पर चिल्लाया।","1 Your head is full of worries.|दिमाग चिंताओं से भरा है।","1 You failed at something today.|आज आप किसी चीज़ में असफल हुए।","1 You feel guilty about the past.|आपको बीते कल का पछतावा है।","1 It feels like everything is going wrong.|लगता है सब कुछ गलत हो रहा है।","1 Work is too much today.|आज काम बहुत ज़्यादा है।","1 You feel ashamed and want to hide.|आप शर्मिंदा हैं और छुप जाना चाहते हैं।","1 You are scared about the future.|आप भविष्य से डरे हुए हैं।",
+"2 An old friend calls: “Come over!”|पुराना दोस्त बुलाता है: “आ जाओ!”","2 Your cousin offers you some.|आपका कज़िन आपको देता है।","2 It’s a wedding party and everyone is drinking.|शादी की पार्टी है और सब पी रहे हैं।","2 Your colleagues go out after work.|ऑफ़िस के साथी काम के बाद बाहर जा रहे हैं।","2 A neighbour is using right in front of you.|पड़ोसी आपके सामने ले रहा है।","2 Someone laughs at your decision.|कोई आपके फ़ैसले पर हँसता है।","2 You are at a festival with old friends.|आप पुराने दोस्तों के साथ त्योहार में हैं।","2 A friend says: “You were more fun before.”|दोस्त कहता है: “तुम पहले ज़्यादा मज़ेदार थे।”","2 You bump into your old supplier.|आपकी मुलाकात पुराने सप्लायर से हो गई।","2 Your group chat plans a night out.|ग्रुप चैट में रात की पार्टी की योजना बन रही है।",
+"3 It’s Sunday and nothing to do.|रविवार है और कुछ करने को नहीं।","3 You miss someone a lot.|आपको किसी की बहुत याद आ रही है।","3 You feel lonely at night.|रात में अकेलापन लग रहा है।","3 You are bored on the bus.|बस में बोर हो रहे हैं।","3 You feel empty inside.|अंदर से खालीपन लग रहा है।","3 Nobody replied to your message.|किसी ने आपके संदेश का जवाब नहीं दिया।","3 You are sad for no reason.|बिना वजह उदासी है।","3 It’s raining and you’re stuck inside.|बारिश हो रही है और आप घर में फँसे हैं।","3 It feels like nobody cares.|लगता है किसी को परवाह नहीं।","3 You are tired of being strong.|आप मज़बूत बने रहने से थक गए हैं।",
+"4 You didn’t sleep well.|आप ठीक से सो नहीं पाए।","4 Your hands are a bit shaky.|हाथ थोड़े काँप रहे हैं।","4 You have a headache.|सिर में दर्द है।","4 You feel weak and dizzy.|कमज़ोरी और चक्कर आ रहे हैं।","4 Your stomach feels upset.|पेट खराब लग रहा है।","4 You are very tired after work.|काम के बाद बहुत थके हैं।","4 You have not eaten all day.|आपने पूरे दिन कुछ नहीं खाया।","4 Your body aches.|शरीर में दर्द है।","4 You keep yawning but can’t sleep.|जम्हाई आ रही है पर नींद नहीं।","4 Your head feels foggy.|दिमाग में धुंध-सी है।",
+"5 You got your salary.|आपको तनख्वाह मिली।","5 You won a small prize.|आपने छोटा इनाम जीता।","5 It’s your birthday.|आज आपका जन्मदिन है।","5 It’s a festival day.|आज त्योहार का दिन है।","5 You reached 30 days clean.|आपके 30 दिन पूरे हुए।","5 Your family is proud of you.|आपका परिवार आप पर गर्व करता है।","5 You got a new job offer.|आपको नई नौकरी का प्रस्ताव मिला।","5 You have extra cash in your pocket.|जेब में कुछ ज़्यादा पैसे हैं।","5 You finished a big task.|आपने बड़ा काम पूरा किया।","5 You feel too confident today.|आज आप बहुत ज़्यादा आत्मविश्वास में हैं।"];
+var PAIRS=[
+[["Press the red button and wait 10 minutes|लाल बटन दबाएँ और 10 मिनट रुकें","Give in, just this once|हार मान लें, बस इस बार","An urge shrinks if you wait. Giving in makes it bigger next time.|तलब रुकने पर छोटी होती है। हार मानने से अगली बार बड़ी होती है।"],["Drink a glass of water and walk|एक गिलास पानी पिएँ और टहलें","Say “I’ll stop tomorrow”|कहें “कल से छोड़ दूँगा”","“Tomorrow” is how the habit stays alive.|“कल से” ही आदत को ज़िंदा रखता है।"],["Do a task from this app|इस ऐप का कोई काम करें","Sit and think about it|बैठकर उसी के बारे में सोचें","Thinking about it makes the urge louder.|उसके बारे में सोचने से तलब बढ़ती है।"],["Tell someone you have an urge|किसी को बताएँ कि तलब हो रही है","Keep it a secret|चुप रहें, राज़ रखें","Saying it out loud takes away its power.|ज़ोर से कहने से उसकी ताकत घट जाती है।"]],
+[["Breathe slowly 10 times|10 बार धीरे साँस लें","Use it to calm down|शांत होने के लिए ले लें","It calms you for a short time, then the stress comes back bigger.|यह थोड़ी देर शांत करता है, फिर तनाव और बड़ा होकर लौटता है।"],["Walk it off outside|बाहर टहलकर निकालें","Stay and fume alone|अकेले बैठकर कुढ़ते रहें","Moving your body burns the stress away.|शरीर हिलाने से तनाव घटता है।"],["Write down what you feel|जो महसूस हो लिखें","Bottle it up|अंदर दबा लें","Feelings on paper get smaller.|कागज़ पर उतरी भावनाएँ छोटी हो जाती हैं।"],["Talk to someone you trust|किसी भरोसेमंद से बात करें","Say “nobody understands”|कहें “कोई नहीं समझता”","Sharing a heavy load makes it lighter.|बोझ बाँटने से हल्का होता है।"]],
+[["Say hi, then leave quickly|नमस्ते कहकर जल्दी निकलें","Join them for a quick one|उनके साथ थोड़ी देर बैठ जाएँ","Some people pull you back. Keep it short for now.|कुछ लोग वापस खींचते हैं। अभी मुलाकात छोटी रखें।"],["Say “no thanks, I’m good”|“नहीं धन्यवाद, मैं ठीक हूँ” कहें","Say “maybe later”|“शायद बाद में” कहें","“Maybe later” keeps the door open. A clear no closes it.|“शायद बाद में” दरवाज़ा खुला रखता है। साफ़ ना उसे बंद करता है।"],["Suggest a different plan like food or a walk|खाने या सैर जैसा दूसरा प्लान बताएँ","Go along and just watch|साथ जाएँ और बस देखें","New places make new habits.|नई जगहें नई आदतें बनाती हैं।"],["Leave the place|वह जगह छोड़ दें","Stay five more minutes|बस पाँच मिनट और रुकें","The longer you stay, the harder it gets.|जितना देर रुकेंगे, उतना मुश्किल होगा।"]],
+[["Play a game or call a friend|गेम खेलें या दोस्त को फ़ोन करें","Sit alone with your thoughts|अकेले अपने विचारों में बैठे रहें","Empty time lets the habit walk in. Fill it.|खाली समय में आदत घुस आती है। उसे भर दें।"],["Go outside for fresh air|ताज़ी हवा के लिए बाहर जाएँ","Scroll your phone for hours|घंटों फ़ोन चलाएँ","Scrolling keeps your mind empty and low.|स्क्रॉलिंग दिमाग को खाली और उदास रखती है।"],["Play a happy song and move|खुशनुमा गाना लगाएँ और हिलें","Play a sad song again and again|उदास गाना बार-बार सुनें","Music changes your mood in minutes.|संगीत मिनटों में मूड बदल देता है।"],["Message someone kind|किसी अच्छे इंसान को संदेश भेजें","Tell yourself you are alone|खुद से कहें कि आप अकेले हैं","You are not alone. One message proves it.|आप अकेले नहीं हैं। एक संदेश यह साबित कर देता है।"]],
+[["Eat a real meal and rest|पूरा खाना खाएँ और आराम करें","Use it to feel better|ठीक लगने के लिए ले लें","A tired, hungry body wants it more. Food first.|थका, भूखा शरीर ज़्यादा माँगता है। पहले खाना।"],["Dim the lights and rest|रोशनी कम करें और आराम करें","Use it to fall asleep|नींद के लिए ले लें","It breaks your sleep and you wake up tired.|यह नींद तोड़ता है और आप थके उठते हैं।"],["Drink water and breathe|पानी पिएँ और साँस लें","Ignore your body|शरीर की सुनें ही नहीं","Your body is healing. Help it with water and food.|आपका शरीर ठीक हो रहा है। पानी और खाने से मदद करें।"],["Go for a short walk|थोड़ा टहलकर आएँ","Lie in bed worrying|बिस्तर पर चिंता करते रहें","Moving a little lifts your mood.|थोड़ा चलने से मूड ऊपर उठता है।"]],
+[["Celebrate with family and food|परिवार और खाने के साथ मनाएँ","Celebrate the old way|पुराने तरीके से मनाएँ","Good days deserve a safe party.|अच्छे दिनों के लिए सुरक्षित जश्न चाहिए।"],["Save some money in a jar|कुछ पैसे डिब्बे में बचाएँ","Spend it all on the habit|सब आदत पर उड़ा दें","Saved money is your new freedom.|बचा हुआ पैसा आपकी नई आज़ादी है।"],["Tell someone you are proud of yourself|किसी को बताएँ कि आपको खुद पर गर्व है","Keep quiet and test yourself|चुप रहें और खुद को परखें","Sharing wins makes them stronger.|जीत बाँटने से वह मज़बूत होती है।"],["Plan a fun, safe treat|कोई मज़ेदार, सुरक्षित इनाम सोचें","Say “I deserve it”|कहें “मैं इसका हक़दार हूँ”","You deserve a real treat, not one that hurts you.|आप असली इनाम के हक़दार हैं, ऐसे नहीं जो आपको चोट पहुँचाए।"]]];
+function genCards(){return SITS.map(function(s,i){var c=+s[0],p=PAIRS[c][(i%10)%4];return [s.slice(2),p[0],p[1],p[2]]})}
+SC=SC.concat(genCards());
+var T10=[["🚶","Go for a walk|टहलने जाएँ","Go outside and walk. Count 500 steps. Look at trees, sky and people.|बाहर जाकर टहलें। 500 कदम गिनें। पेड़, आसमान और लोगों को देखें।"],
+["🧹","Clean one corner|एक कोना साफ़ करें","Pick one small corner. Clean it until it shines.|एक छोटा कोना चुनें। उसे चमकने तक साफ़ करें।"],
+["📞","Call a friend|दोस्त को फ़ोन करें","Call someone you like. Ask about their day. Just talk.|किसी अपने को फ़ोन करें। उनका दिन पूछें। बस बात करें।"],
+["✍️","Write good things|अच्छी बातें लिखें","Write 3 things you are happy about. Then write 3 more.|3 बातें लिखें जिनसे आप खुश हैं। फिर 3 और लिखें।"],
+["🎨","Draw something|कुछ बनाएँ","Take paper and a pen. Draw your house, a tree or a face. No one will see it.|कागज़ और पेन लें। अपना घर, पेड़ या चेहरा बनाएँ। कोई नहीं देखेगा।"],
+["🚿","Wash and feel fresh|नहाकर तरोताज़ा हों","Wash your face and hands. Brush your teeth. Wear clean clothes.|मुँह-हाथ धोएँ। ब्रश करें। साफ़ कपड़े पहनें।"],
+["💪","Move your body|शरीर हिलाएँ","Do 10 jumping jacks. Rest. Do 10 squats. Rest. Repeat till the time ends.|10 जंपिंग जैक करें। आराम। 10 स्क्वाट। आराम। समय खत्म होने तक दोहराएँ।"],
+["🍵","Make tea or juice|चाय या जूस बनाएँ","Make a warm tea or fresh juice. Sip slowly. Taste each sip.|गरम चाय या ताज़ा जूस बनाएँ। धीरे-धीरे पिएँ। हर घूँट का स्वाद लें।"],
+["🧘","Stretch slowly|धीरे-धीरे स्ट्रेच करें","Reach up high. Touch your toes. Roll your shoulders. Again and again.|हाथ ऊपर ले जाएँ। पंजे छुएँ। कंधे घुमाएँ। बार-बार।"],
+["🎤","Sing or dance|गाएँ या नाचें","Play your favorite song and sing or dance. Louder is better.|अपना पसंदीदा गाना लगाएँ और गाएँ या नाचें। ज़ोर से बेहतर है।"],
+["✉️","Letter to future you|भविष्य के आप को चिट्ठी","Write: “Dear me, I’m proud of you because…”. Keep it safe.|लिखें: “प्रिय मैं, मुझे तुम पर गर्व है क्योंकि…”। इसे सँभालकर रखें।"],
+["🍽️","Make a small snack|छोटा नाश्ता बनाएँ","Make a simple snack and eat it slowly. Food calms your body.|सादा नाश्ता बनाएँ और धीरे-धीरे खाएँ। खाना शरीर को शांत करता है।"],
+["🧮","Count by sevens|सात-सात गिनें","Count backwards from 100 by 7: 100, 93, 86… If you slip, start again.|100 से 7-7 उल्टा गिनें: 100, 93, 86… गलती हो तो फिर शुरू करें।"],
+["🪴","Tidy and water plants|सफ़ाई और पौधे","Water a plant or tidy your desk. Make one thing look nicer.|पौधे को पानी दें या मेज़ सजाएँ। एक चीज़ को सुंदर बनाएँ।"],
+["📝","Plan tomorrow|कल की योजना","Write 3 small things you will do tomorrow. Keep them easy.|कल की 3 छोटी बातें लिखें। उन्हें आसान रखें।"],
+["🪟","Window game|खिड़की का खेल","Stand at a window. Find 10 blue things and 10 green things.|खिड़की पर खड़े हों। 10 नीली और 10 हरी चीज़ें ढूँढें।"],
+["💧","Drink water|पानी पिएँ","Drink a big glass of water slowly. Then another one.|एक बड़ा गिलास पानी धीरे-धीरे पिएँ। फिर एक और।"],
+["🛏️","Make your bed|बिस्तर ठीक करें","Make your bed neat. Fix the pillows. Smooth the sheet.|बिस्तर साफ़ बिछाएँ। तकिए ठीक करें। चादर सीधी करें।"],
+["🧺","Fold clothes|कपड़े तह करें","Fold 10 clothes neatly. Put them in the cupboard.|10 कपड़े सलीके से तह करें। अलमारी में रखें।"],
+["🍽️","Wash dishes|बर्तन धोएँ","Wash some dishes or cups until they shine.|कुछ बर्तन या कप चमकने तक धोएँ।"],
+["🪞","Kind words in the mirror|आईने में अच्छी बातें","Look in the mirror. Say 3 kind things to yourself out loud.|आईने में देखें। अपने आप से 3 अच्छी बातें ज़ोर से कहें।"],
+["🏃","Run on the spot|जगह पर दौड़ें","Run in place for 1 minute. Rest 30 seconds. Do it 5 times.|1 मिनट जगह पर दौड़ें। 30 सेकंड आराम। 5 बार करें।"],
+["🧱","Wall push-ups|दीवार पर पुश-अप","Stand near a wall. Do 10 wall push-ups. Rest. Do 10 more.|दीवार के पास खड़े हों। 10 पुश-अप करें। आराम। 10 और करें।"],
+["📱","Clean your phone|फ़ोन साफ़ करें","Delete 3 old contacts or chats that pull you back.|3 पुराने नंबर या चैट हटाएँ जो आपको वापस खींचते हैं।"],
+["🗑️","Throw away 5 things|5 चीज़ें फेंकें","Find 5 things you don’t need. Throw them away.|5 बेकार चीज़ें ढूँढें। उन्हें फेंक दें।"],
+["🌤️","Sun and slow breaths|धूप और धीमी साँस","Stand in the sun or by a window for 5 minutes. Breathe slowly.|5 मिनट धूप में या खिड़की के पास खड़े रहें। धीरे साँस लें।"],
+["🎧","Happy playlist|खुशनुमा प्लेलिस्ट","Make a playlist of 5 happy songs. Play it loud.|5 खुशनुमा गानों की प्लेलिस्ट बनाएँ। ज़ोर से बजाएँ।"],
+["🍎","Eat a fruit slowly|फल धीरे खाएँ","Wash a fruit and eat it slowly. Notice the taste.|एक फल धोएँ और धीरे-धीरे खाएँ। स्वाद पर ध्यान दें।"],
+["🤝","Say thank you|धन्यवाद कहें","Message someone: “Thank you for being there.”|किसी को संदेश भेजें: “साथ रहने के लिए धन्यवाद।”"],
+["📸","Photo walk|फ़ोटो वॉक","Walk and take 5 photos of nice things around you.|टहलें और आसपास की 5 सुंदर चीज़ों की फ़ोटो लें।"],
+["🪑","Wall sit|दीवार पर बैठक","Lean on a wall like sitting on a chair for 30 seconds. Rest. Repeat.|दीवार से टिककर कुर्सी जैसे 30 सेकंड बैठें। आराम। दोहराएँ।"],
+["🧩","Make a to-do list|काम की सूची","Write 5 tiny jobs. Finish the easiest one now.|5 छोटे काम लिखें। सबसे आसान अभी पूरा करें।"]];
+var ITEMS=[{k:"star",i:"⭐",t:"Catch the star|तारा पकड़ें",run:gStar},{k:"bub",i:"🫧",t:"Pop bubbles|बुलबुले फोड़ें",run:gBub},{k:"whack",i:"🐹",t:"Whack-a-mole|मोल पकड़ें",run:gWhack},{k:"mem",i:"🧠",t:"Memory pairs|जोड़ियाँ",run:gMem},{k:"num",i:"🔢",t:"Number rush|नंबर रश",run:gNum},{k:"sim",i:"🎹",t:"Copy the pattern|पैटर्न दोहराएँ",run:gSim},{k:"run",i:"🏃",t:"Lane runner|लेन रनर",run:gRun},{k:"hill",i:"🚙",t:"Hill climb|पहाड़ी चढ़ाई",run:gHill},{k:"bike",i:"🏍️",t:"Bike race|बाइक रेस",run:gBike},{k:"bird",i:"🐦",t:"Bird slinger|पक्षी गुलेल",run:gBird},{k:"candy",i:"🍬",t:"Candy match|कैंडी मैच",run:gCandy},{k:"flap",i:"🐤",t:"Flappy|फ्लैपी",run:gFlap},{k:"snake",i:"🐍",t:"Snake|साँप",run:gSnake}].concat(T10.map(function(x,i){return {k:"t"+i,i:x[0],t:x[1],d:x[2]}}));
+ITEMS=ITEMS.concat(genTasks());
+var SES=null,AUTO=false;
+function runIt(){var id=SES&&SES.id,it=SES&&SES.item,b=$("gb");if(!it||!b)return;gclr();if(it.run)it.run(b,function(){setTimeout(function(){if(SES&&SES.id==id&&SES.item==it&&$("gb"))runIt()},1500)});else b.innerHTML="<p style='font-size:21px;line-height:1.5'>"+T(it.d)+"</p>"}
+function endSes(){S.urges++;save();SES=null;sfx("up");render();modal(L("10 minutes done! The urge is much smaller now. ","10 मिनट पूरे! तलब अब बहुत छोटी है। ")+pr(false),"💪")}
+function resume(){
+ GI.push(setInterval(function(){if(!SES||!$("pb"))return;var r=SES.end-Date.now();if(r<=0){clr();endSes();return}var s=Math.ceil(r/1000);$("tl").textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2);$("pb").style.width=(100-r/6000)+"%"},500));runIt();
+}
+/* ---------- wiring ---------- */
+var tab="home";
+var NAV=[["home","🏠","Home|होम"],["help","🛟","Help|मदद"],["choose","🎯","Choose|चुनें"],["me","👤","Me|मैं"]];
+function render(){
+ $("lg").textContent=LANG=="hi"?"EN":"हिं";$("nm").textContent=LANG=="hi"?"व्युष्टि":"Vyushti";document.documentElement.lang=LANG;
+ if(!S){onboard();return}
+ S.seen=S.seen||[];S.last=S.last||[];S.urges=S.urges||0;
+ clr();
+ var hl=tab=="beat"?"help":tab=="hero"?"me":tab;
+ $("nav").innerHTML=NAV.map(function(n){return "<button data-t='"+n[0]+"' class='"+(hl==n[0]?"on":"")+"'><b>"+n[1]+"</b>"+T(n[2])+"</button>"}).join("");
+ if(tab=="home"){checkMedals();if(streak()>=90&&!S.grad){S.grad=1;save();setTimeout(finale,600)}}
+ if(tab=="help"&&AUTO&&!SES){AUTO=false;SES={id:Date.now(),end:Date.now()+6e5,item:pickItem()}}
+ $("m").innerHTML=({home:home_,help:help_,choose:choose_,me:me_,beat:beat_,hero:hero_})[tab]();
+ bind();
+ if(tab=="help"&&SES)resume();
+}
+function bind(){
+ var m=$("m");function on(id,f){var e=$(id);if(e)e.onclick=f}
+ m.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){var i=+b.dataset.m,l=S.logs[S.logs.length-1];if(l&&l.d==today())l.m=i;else S.logs.push({d:today(),m:i});save();sfx("blip");render()}});
+ m.querySelectorAll("[data-pose]").forEach(function(b){b.onclick=function(){getSk().p=POSES[+b.dataset.pose].slice();save();sfx("jump");render()}});
+ var fg=$("fg");if(fg)fg.onclick=function(){S.pose=((S.pose||0)+1)%4;getSk().p=POSES[S.pose].slice();save();sfx("jump");render()};
+ on("hed",function(){tab="hero";render()});
+ on("cert",finale);
+ on("radd",function(){var v=$("rti").value;if(!v)return;if(!S.rem.some(function(r){return r.t==v}))S.rem.push({t:v,on:1,d:""});S.rem.sort(function(a,b){return a.t<b.t?-1:1});save();sfx("coin");render()});
+ m.querySelectorAll("[data-rt]").forEach(function(b){b.onclick=function(){var r=S.rem[+b.dataset.rt];r.on=r.on?0:1;save();render()}});
+ m.querySelectorAll("[data-rdel]").forEach(function(b){b.onclick=function(){S.rem.splice(+b.dataset.rdel,1);save();render()}});
+ on("rperm",function(){if(!("Notification" in window)){toast(L("Not supported here","यहाँ समर्थित नहीं"));return}Notification.requestPermission().then(function(p){toast(p=="granted"?L("Alerts allowed","अलर्ट चालू"):L("Alerts blocked","अलर्ट बंद"))})});
+ on("rtest",function(){fireRem()});
+ var ni=$("nmi");if(ni)ni.oninput=function(){S.name=ni.value.slice(0,30);save()};
+ var wi=$("wni");if(wi)wi.oninput=function(){S.why.n=wi.value.slice(0,30);save()};on("hdone",function(){save();tab="home";render()});
+ m.querySelectorAll("[data-pp]").forEach(function(b){b.onclick=function(){getSk().p=POSES[+b.dataset.pp].slice();save();drawEd()}});
+ m.querySelectorAll("[data-sw]").forEach(function(b){b.onclick=function(){getSk().c=COLS[+b.dataset.sw];save();render()}});
+ m.querySelectorAll("[data-ac]").forEach(function(b){b.onclick=function(){getSk().acc=+b.dataset.ac;save();render()}});
+ bindEd();
+ on("sos",function(){AUTO=true;tab="help";render()});on("sos2",function(){AUTO=true;tab="help";render()});on("startR",function(){AUTO=true;render()});
+ on("win",function(){if(S.clean.indexOf(today())<0)S.clean.push(today());save();sfx("up");render();modal(pr(false),"🌟")});
+ on("slip",function(){ask(L("A slip isn’t failure. Reset the streak and keep going?","फिसलना हार नहीं है। लकीर रीसेट करके आगे बढ़ें?"),function(){S.best=Math.max(S.best,streak());S.clean=[];save();render();modal(pr(true),"🤝")})});
+ m.querySelectorAll("[data-it]").forEach(function(b){b.onclick=function(){var it=ITEMS.filter(function(x){return x.k==b.dataset.it})[0];SES={id:Date.now(),end:Date.now()+6e5,item:it};render()}});
+ on("shuf",function(){SES.item=pickItem();SES.id=Date.now();render()});
+ on("stopS",function(){clr();SES=null;render()});
+ on("tch",function(){tab="choose";render()});on("tbt",function(){tab="beat";render()});
+ on("cgo",function(){chStart();render()});on("cnx",function(){CH.i++;CH.pick=-1;render()});
+ m.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){if(CH.pick>=0)return;CH.pick=+b.dataset.c;var ci=CH.q[CH.i].i;if(S.seen.indexOf(ci)<0)S.seen.push(ci);save();if(b.dataset.r=="1"){CH.sc++;sfx("up")}else sfx("bump");render()}});
+ m.querySelectorAll("[data-fx]").forEach(function(b){b.onclick=function(){sfx(b.dataset.fx)}});
+ m.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){loadPre(b.dataset.p);var p=playing;if(p)seqToggle();render();if(p)seqToggle()}});
+ m.querySelectorAll(".grid button").forEach(function(b){b.onclick=function(){var r=+b.dataset.r,s=+b.dataset.s;pat[r][s]=pat[r][s]?0:1;b.classList.toggle("on");if(pat[r][s])tone(NOTES[r],.12,"square",0,.06)}});
+ on("sp",seqToggle);on("sc2",function(){blank();render()});
+ var bp=$("bp");if(bp)bp.oninput=function(){bpm=+bp.value;if(playing){clearInterval(tmr);tmr=setInterval(seqTick,60000/bpm/2)}};
+ var sf=$("sf");if(sf)sf.onchange=function(){var fl=sf.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),k=Math.min(1,320/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.selfies.push({n:Math.max(streak(),1),u:c.toDataURL("image/jpeg",.7)});S.selfies=S.selfies.slice(-8);save();sfx("coin");render()};im.src=r.result};r.readAsDataURL(fl)};
+ m.querySelectorAll("[data-del]").forEach(function(a){a.onclick=function(){S.selfies.splice(+a.dataset.del,1);save();render()}});
+ on("nt",function(){if(!S.notif){if(!("Notification" in window)){toast(L("Not supported here","यहाँ समर्थित नहीं"));return}Notification.requestPermission().then(function(p){S.notif=p=="granted";save();render()})}else{S.notif=false;save();render()}});
+ m.querySelectorAll("[data-sk]").forEach(function(b){b.onclick=function(){var n=+b.dataset.sk,d=new Date(S.start);d.setDate(d.getDate()-n);S.start=iso(d);S.clean=S.clean.filter(function(x){return x!=today()});var c=new Date(S.start),e=new Date(today());while(c<e){var k=iso(c);if(S.clean.indexOf(k)<0)S.clean.push(k);c.setDate(c.getDate()+1)}save();render();toast(L("Now day ","अब दिन ")+dayNum())}});
+ on("miss3",function(){for(var i=1;i<=3;i++){var d=new Date(today());d.setDate(d.getDate()-i);var k=iso(d);S.clean=S.clean.filter(function(x){return x!=k})}save();render()});
+ m.querySelectorAll("[data-cal]").forEach(function(b){b.onclick=function(){var k=b.dataset.cal;if(S.clean.indexOf(k)>-1||k<S.start)return;ask(L("Mark this day as clean?","इस दिन को साफ़ चिह्नित करें?"),function(){S.clean.push(k);save();sfx("coin");render()})}});
+ on("rs",function(){ask(L("Erase everything? This cannot be undone.","सब कुछ मिटाएँ? यह वापस नहीं होगा।"),function(){try{localStorage.removeItem(KEY)}catch(e){}clr();S=null;SES=null;CH=null;step=0;ans={};tab="home";render()})});
+}
+$("nav").onclick=function(e){var b=e.target.closest("button");if(b){tab=b.dataset.t;render();$("m").scrollTop=0}};
+$("lg").onclick=function(){LANG=LANG=="hi"?"en":"hi";if(S){S.lang=LANG;save()}render()};
+setInterval(function(){if(S&&S.notif&&"Notification" in window&&Notification.permission=="granted"){var h=new Date().getHours(),k=today()+h;if(h%3==0&&S.lastN!=k&&h>=8&&h<=22){S.lastN=k;save();try{new Notification("Vyushti",{body:[L("How are you feeling right now?","अभी आप कैसा महसूस कर रहे हैं?"),L("Quick check-in: are you okay?","छोटा चेक-इन: क्या आप ठीक हैं?"),L("Take a breath. How’s your mood?","एक गहरी साँस लीजिए। मूड कैसा है?")][h%3]})}catch(e){}}}},60000);
+setInterval(function(){if(!S||!S.rem)return;var n=new Date(),hm=("0"+n.getHours()).slice(-2)+":"+("0"+n.getMinutes()).slice(-2);S.rem.forEach(function(r){if(r.on&&r.t==hm&&r.d!=today()){r.d=today();save();fireRem()}})},15000);
+blank();loadPre("mario");render();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script></body></html>
